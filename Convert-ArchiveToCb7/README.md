@@ -28,6 +28,7 @@ Convert-ArchiveToCb7.exe --jobs 2 "D:/foo.zip" "D:/bar"
 
 ## 仕様
 
+- 入力ファイル拡張子は `.zip`、`.cbz`、`.7z`、`.rar`、`.cbr`、`.cb7` です。
 - 出力ファイルは、入力ファイルと同じフォルダーに、拡張子を `.cb7` に替えた名前で作ります。
 - JPEGは可逆でJPEG XLに変換し、既存のJPEG XLは可逆モードで再エンコードします。その他の対応画像は元画像、可逆のJPEG XL（`distance=0`）、非可逆のJPEG XL（`distance=1`）から最小サイズのものを追加します。
   - 可逆のほうが小さいことがあるので

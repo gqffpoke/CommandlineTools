@@ -12,12 +12,15 @@ internal sealed record ArchiveJob(string Source, string Destination, string[] Ty
 /// <summary>指定されたファイルやフォルダーから変換対象と出力先を確定します。</summary>
 internal static class ArchiveFinder
 {
+    private static readonly string[] RarTypes = ["Rar", "Rar5"];
+
     private static readonly Dictionary<string, string[]> ArchiveTypes = new(WindowsNames)
     {
         [".zip"] = ["zip"],
         [".cbz"] = ["zip"],
         [".7z"] = ["7z"],
-        [".rar"] = ["Rar", "Rar5"],
+        [".rar"] = RarTypes,
+        [".cbr"] = RarTypes,
         [".cb7"] = ["7z"],
     };
 
@@ -64,7 +67,7 @@ internal static class ArchiveFinder
                     continue;
                 }
                 if (!ArchiveTypes.TryGetValue(extension, out var types))
-                    throw new ArgumentException($"ZIP、CBZ、7z、RAR、CB7形式のファイルを指定してください。 {file}");
+                    throw new ArgumentException($"ZIP、CBZ、7z、RAR、CBR、CB7形式のファイルを指定してください。 {file}");
                 if (!sources.Add(file))
                     continue;
 

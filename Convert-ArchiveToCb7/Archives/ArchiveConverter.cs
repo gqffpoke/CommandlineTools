@@ -26,7 +26,7 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
     /// 入力がCB7の場合は、元のCB7をゴミ箱へ移した後に同じパスへ確定します。
     /// 確定時のエラーによっては、検証済みのCB7が出力先または診断に表示した仮ファイルに残ります。
     /// </remarks>
-    /// <exception cref="IOException">外部ツールの実行、画像の変換、排他制御、ファイル操作、またはゴミ箱への移動に失敗しました。</exception>
+    /// <exception cref="IOException">分割RARを指定したか、外部ツールの実行、画像の変換、排他制御、ファイル操作、またはゴミ箱への移動に失敗しました。</exception>
     /// <exception cref="InvalidDataException">入力の収録内容を処理できないか、展開または再圧縮の検証に失敗しました。</exception>
     /// <exception cref="UnauthorizedAccessException">入力、出力先、作業フォルダーへのアクセスが許可されていません。</exception>
     /// <exception cref="System.Runtime.InteropServices.COMException">既存の出力をゴミ箱へ移す際にWindows Shellの呼び出しが失敗しました。</exception>
@@ -35,7 +35,7 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
         ArchiveJob job, ArchiveProgress progress, CancellationToken token)
     {
         var elapsed = Stopwatch.StartNew();
-        if (Regex.IsMatch(job.Source, @"\.part\d+\.rar$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
+        if (Regex.IsMatch(job.Source, @"\.part\d+\.(?:rar|cbr)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
             throw new IOException($"分割RARは処理できません。 {job.Source}");
         if (Directory.Exists(job.Destination))
             throw new IOException($"出力先に同名のフォルダーがあります。 {job.Destination}");

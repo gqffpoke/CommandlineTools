@@ -30,7 +30,7 @@ internal static class Program
     private const string DefaultSevenZip = @"C:\Program Files\7-Zip\7z.exe";
 
     /// <summary>
-    /// 圧縮ファイル内の画像をJPEG XLに変換し、元と同じフォルダーにCB7を作成します。
+    /// ZIP、CBZ、7z、RAR、CBR、CB7内の画像をJPEG XLに変換し、元と同じフォルダーにCB7を作成します。
     /// CB7を直接指定すると同じパスに再作成します。変換結果を検証してから元アーカイブをゴミ箱へ移します。
     /// JPEGとJPEG XL以外の対応画像は、元画像とdistance=0、distance=1の出力から最小のものを収録します。
     /// </summary>

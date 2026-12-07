@@ -15,14 +15,16 @@ namespace Convert_ArchiveToCb7.Archives;
 /// <param name="sevenZip">利用可能な <c>7z.exe</c> の絶対パスです。</param>
 /// <param name="imageConverter">入力画像の変換方針と並列数を設定した画像変換器です。</param>
 /// <param name="verbose">作業フォルダーのパスを標準エラーに記録する場合は <see langword="true"/> です。</param>
-internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConverter, bool verbose)
+/// <param name="keepSource">CB7以外の元アーカイブをゴミ箱へ移さずに保持する場合は <see langword="true"/> です。</param>
+internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConverter, bool verbose, bool keepSource)
 {
     /// <summary>アーカイブ1件を変換し、整合性と収録内容を確認したCB7を指定されたパスに確定します。</summary>
     /// <param name="job">入力、出力先、許容する入力形式を指定した変換計画です。</param>
     /// <param name="progress">処理中の工程と画像の完了枚数の表示先です。</param>
     /// <param name="token">展開、画像変換、再圧縮および検証を中断するためのトークンです。</param>
     /// <remarks>
-    /// WindowsのSTAスレッドから呼び出します。出力先単位で排他制御し、検証後に既存のCB7と元アーカイブをゴミ箱へ移します。
+    /// WindowsのSTAスレッドから呼び出します。出力先単位で排他制御し、検証後に既存の出力をゴミ箱へ移します。
+    /// CB7以外の元アーカイブは、保持する設定の場合に元の場所に残します。
     /// 入力がCB7の場合は、元のCB7をゴミ箱へ移した後に同じパスへ確定します。
     /// 確定時のエラーによっては、検証済みのCB7が出力先または診断に表示した仮ファイルに残ります。
     /// </remarks>
@@ -101,23 +103,26 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
                 }
             }
 
-            var original = new FileInfo(job.Source);
-            if (!original.Exists || original.Length != sourceLength || original.LastWriteTimeUtc != sourceTime ||
-                original.Attributes.HasFlag(FileAttributes.ReparsePoint))
+            if (!keepSource || replacingInput)
             {
-                var status = replacingInput ? "置換を中断しました。" : "CB7は作成されました。ゴミ箱への移動を中断しました。";
-                throw new IOException($"元アーカイブが変わりました。{status} {job.Source}");
-            }
+                var original = new FileInfo(job.Source);
+                if (!original.Exists || original.Length != sourceLength || original.LastWriteTimeUtc != sourceTime ||
+                    original.Attributes.HasFlag(FileAttributes.ReparsePoint))
+                {
+                    var status = replacingInput ? "置換を中断しました。" : "CB7は作成されました。ゴミ箱への移動を中断しました。";
+                    throw new IOException($"元アーカイブが変わりました。{status} {job.Source}");
+                }
 
-            progress.ReportStage("元アーカイブをゴミ箱へ移動中");
-            try
-            {
-                RecycleBin.Send(job.Source);
-            }
-            catch (Exception error) when (IsOperationalError(error))
-            {
-                var status = replacingInput ? "置換を中断しました。" : "CB7は作成されました。";
-                throw new IOException($"元ファイルをゴミ箱へ移せませんでした。{status} {job.Destination} | {error.Message}", error);
+                progress.ReportStage("元アーカイブをゴミ箱へ移動中");
+                try
+                {
+                    RecycleBin.Send(job.Source);
+                }
+                catch (Exception error) when (IsOperationalError(error))
+                {
+                    var status = replacingInput ? "置換を中断しました。" : "CB7は作成されました。";
+                    throw new IOException($"元ファイルをゴミ箱へ移せませんでした。{status} {job.Destination} | {error.Message}", error);
+                }
             }
 
             if (replacingInput)

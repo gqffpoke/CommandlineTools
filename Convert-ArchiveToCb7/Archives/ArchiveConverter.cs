@@ -17,8 +17,9 @@ namespace Convert_ArchiveToCb7.Archives;
 /// <param name="verbose">作業フォルダーのパスを標準エラーに記録する場合は <see langword="true"/> です。</param>
 internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConverter, bool verbose)
 {
-    /// <summary>アーカイブ1件を変換し、整合性と収録内容を確認したCB7のパスを標準出力に書き込みます。</summary>
+    /// <summary>アーカイブ1件を変換し、整合性と収録内容を確認したCB7を指定されたパスに確定します。</summary>
     /// <param name="job">入力、出力先、許容する入力形式を指定した変換計画です。</param>
+    /// <param name="progress">処理中の工程と画像の完了枚数の表示先です。</param>
     /// <param name="token">展開、画像変換、再圧縮および検証を中断するためのトークンです。</param>
     /// <remarks>
     /// WindowsのSTAスレッドから呼び出します。出力先単位で排他制御し、検証後に既存のCB7と元アーカイブをゴミ箱へ移します。
@@ -31,10 +32,9 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
     /// <exception cref="System.Runtime.InteropServices.COMException">既存の出力をゴミ箱へ移す際にWindows Shellの呼び出しが失敗しました。</exception>
     /// <exception cref="OperationCanceledException"><paramref name="token"/> によって変換が中断されました。</exception>
     internal void ConvertArchive(
-        ArchiveJob job, CancellationToken token)
+        ArchiveJob job, ArchiveProgress progress, CancellationToken token)
     {
         var elapsed = Stopwatch.StartNew();
-        Log($"処理を開始 {job.Source}");
         if (Regex.IsMatch(job.Source, @"\.part\d+\.rar$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
             throw new IOException($"分割RARは処理できません。 {job.Source}");
         if (Directory.Exists(job.Destination))
@@ -65,17 +65,19 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
             {
                 sourceLength = input.Length;
                 sourceTime = File.GetLastWriteTimeUtc(job.Source);
+                progress.ReportStage("収録内容を確認中");
                 var entries = ReadManifest(sevenZip, job.Source, job.Types, token);
                 var images = imageConverter.PlanImages(entries);
                 Directory.CreateDirectory(tree);
-                Log($"展開を開始 ({entries.Count:N0} 項目)。");
+                progress.ReportStage($"展開中 ({entries.Count:N0} 項目)");
                 if (verbose)
                     Log($"作業フォルダー {workspace}");
                 RunTool(sevenZip, workspace, token, "x", "-sccUTF-8", "-bsp0", "-bso0", "-p-", "-y",
                     $"-o{tree}", "--", job.Source);
                 AssertSameManifest(entries, ReadTree(tree, token), "展開結果");
 
-                var results = imageConverter.ConvertImagesAsync(tree, workspace, images, token).GetAwaiter().GetResult();
+                var results = imageConverter.ConvertImagesAsync(tree, workspace, images, progress.ReportImages, token)
+                    .GetAwaiter().GetResult();
                 for (var i = 0; i < results.Length; i++)
                 {
                     var result = results[i];
@@ -84,16 +86,19 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
                     entries[result.Path] = result.Size;
                 }
 
-                Log($"CB7への再圧縮を開始 ({entries.Count:N0} 項目)。");
+                progress.ReportStage($"CB7に再圧縮中 ({entries.Count:N0} 項目)");
                 RunTool(sevenZip, tree, token, "a", "-t7z", "-mx=7", "-mtm=on", "-sccUTF-8", "-bsp0",
                     "-bso0", "--", staged, "*");
-                Log("CB7の整合性と収録内容を検証中。");
+                progress.ReportStage("CB7の整合性と収録内容を検証中");
                 RunTool(sevenZip, workspace, token, "t", "-sccUTF-8", "-bsp0", "-bso0", "--", staged);
                 AssertSameManifest(entries, ReadManifest(sevenZip, staged, ["7z"], token), "再圧縮結果");
                 token.ThrowIfCancellationRequested();
 
                 if (!replacingInput)
+                {
+                    progress.ReportStage("CB7を確定中");
                     PublishArchive(staged, job.Destination);
+                }
             }
 
             var original = new FileInfo(job.Source);
@@ -104,7 +109,7 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
                 throw new IOException($"元アーカイブが変わりました。{status} {job.Source}");
             }
 
-            Log($"元アーカイブをゴミ箱へ移動 {job.Source}");
+            progress.ReportStage("元アーカイブをゴミ箱へ移動中");
             try
             {
                 RecycleBin.Send(job.Source);
@@ -137,7 +142,6 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
             Log($"完了 ({elapsed.Elapsed.TotalSeconds:F1} 秒) {job.Destination}");
             Log($"圧縮ファイルサイズ {sourceLength / bytesPerMegabyte:N3} MB → {resultLength / bytesPerMegabyte:N3} MB " +
                 $"({delta / bytesPerMegabyte:+#,0.000;-#,0.000;0.000} MB、{(double)delta / sourceLength:+0.00%;-0.00%;0.00%})");
-            Console.WriteLine(job.Destination);
         }
         finally
         {

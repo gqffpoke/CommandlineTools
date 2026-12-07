@@ -1,6 +1,7 @@
 ﻿using ConsoleAppFramework;
 using Convert_ArchiveToCb7.Archives;
 using Convert_ArchiveToCb7.Images;
+using Convert_ArchiveToCb7.Infrastructure;
 using System.Text;
 using static Convert_ArchiveToCb7.Infrastructure.Diagnostics;
 
@@ -43,6 +44,7 @@ internal static class Program
     /// <returns>成功または対象なしは <c>0</c>、処理エラーは <c>1</c>、引数エラーは <c>2</c>、ユーザーによる中断は <c>130</c> です。</returns>
     /// <remarks>
     /// WindowsのSTAスレッドで呼び出します。アーカイブ単位のエラーは診断を出力して次の入力の処理へ進みます。
+    /// 進捗は標準エラーに、ドライランの対応や変換後のパスは標準出力に書き込みます。
     /// <c>Ctrl+C</c> は実行中の処理にキャンセルを要求します。
     /// </remarks>
     [Command("")]
@@ -82,12 +84,16 @@ internal static class Program
             var imageConverter = new ImageConverter(jobs ?? Math.Min(4, Environment.ProcessorCount), verbose, token);
             var archiveConverter = new ArchiveConverter(sevenZip, imageConverter, verbose);
             var failed = false;
+            var number = 0;
             foreach (var archive in archives)
             {
                 token.ThrowIfCancellationRequested();
+                number++;
                 try
                 {
-                    archiveConverter.ConvertArchive(archive, token);
+                    ArchiveProgress.Run(archive.Source, number, archives.Count,
+                        progress => archiveConverter.ConvertArchive(archive, progress, token));
+                    Console.WriteLine(archive.Destination);
                 }
                 catch (Exception error) when (IsOperationalError(error))
                 {

@@ -19,17 +19,11 @@ Convert-ArchiveToCb7.exe "D:/foo.zip"
 ```
 
 ファイルは複数指定できます。
-フォルダーを指定するとサブフォルダーも含めて対象ファイルを検索し変換します。
+また、フォルダーを指定するとサブフォルダーも含めて対象ファイルを検索し変換します。
 次の例では、1件のCBZとフォルダー内の対象ファイルを順に処理し、各アーカイブ内で最大2枚ずつ画像を並列変換します。
 
 ```powershell
-Convert-ArchiveToCb7.exe "D:/foo.zip" "D:/bar" --jobs 2
-```
-
-先頭がハイフンのファイル名を指定する場合は、アプリの引数として `--` を置き、その後に入力パスを書きます。
-
-```powershell
-Convert-ArchiveToCb7.exe --dry-run -- "-sample.zip"
+Convert-ArchiveToCb7.exe --jobs 2 "D:/foo.zip" "D:/bar"
 ```
 
 ## 仕様

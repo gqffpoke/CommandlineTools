@@ -156,13 +156,14 @@ internal sealed class ImageConverter
     /// <param name="tree">展開先のルートフォルダーです。</param>
     /// <param name="workspace">変換候補の一時ファイルを書き込むフォルダーです。</param>
     /// <param name="images">出力先の衝突を確認した画像計画です。</param>
+    /// <param name="reportProgress">開始時と画像の完了ごとに、完了枚数と全体の枚数を直列に受け取るコールバックです。</param>
     /// <param name="token">画像変換を中断するためのトークンです。</param>
     /// <returns>計画と同じ順序の変換結果です。画像計画が空なら空の配列を返します。</returns>
     /// <remarks>画像単位で置換するため、失敗や中断が起きるまでに変換済みの画像が作業ツリーに残ることがあります。</remarks>
     /// <exception cref="IOException">画像変換または作業ツリーのファイル操作に失敗しました。</exception>
     /// <exception cref="OperationCanceledException"><paramref name="token"/> によって画像変換が中断されました。</exception>
     internal async Task<ImageResult[]> ConvertImagesAsync(
-        string tree, string workspace, List<ImageJob> images, CancellationToken token)
+        string tree, string workspace, List<ImageJob> images, Action<int, int> reportProgress, CancellationToken token)
     {
         if (images.Count == 0)
         {
@@ -172,10 +173,10 @@ internal sealed class ImageConverter
         var parallelism = Math.Min(jobs, images.Count);
         var workers = Math.Max(0, Environment.ProcessorCount / parallelism - 1);
         var results = new ImageResult[images.Count];
-        var reportEvery = (int)Math.Ceiling(images.Count / 10.0);
-        var progress = new object();
+        var progressLock = new object();
         var completed = 0;
         Log($"画像変換を開始 ({images.Count:N0} 枚、最大 {parallelism} 並列)。");
+        reportProgress(completed, images.Count);
 
         await Parallel.ForEachAsync(Enumerable.Range(0, images.Count), new ParallelOptions
         {
@@ -195,7 +196,7 @@ internal sealed class ImageConverter
             }
             results[index] = result;
 
-            lock (progress)
+            lock (progressLock)
             {
                 completed++;
                 if (verbose)
@@ -203,8 +204,7 @@ internal sealed class ImageConverter
                     var message = result.Selection is null ? "変換完了" : $"画像選択 ({result.Selection})";
                     Log($"{message} {image.Source} → {result.Path}");
                 }
-                if (completed == images.Count || completed % reportEvery == 0)
-                    Log($"画像変換 {completed:N0} / {images.Count:N0} 枚完了。");
+                reportProgress(completed, images.Count);
             }
         });
         return results;

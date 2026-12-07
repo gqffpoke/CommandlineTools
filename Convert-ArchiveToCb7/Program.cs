@@ -30,17 +30,18 @@ internal static class Program
     private const string DefaultSevenZip = @"C:\Program Files\7-Zip\7z.exe";
 
     /// <summary>
-    /// ZIP、CBZ、7z、RAR、CBR、CB7内の画像をJPEG XLに変換し、元と同じフォルダーにCB7を作成します。
-    /// 既定では変換結果を検証してから元アーカイブをゴミ箱へ移します。CB7の入力は同じパスに再作成します。
+    /// ZIP、CBZ、7z、RAR、CBR、CB7内の画像をJPEG XLに変換してCB7を作成します。
+    /// 出力先を省略すると元と同じフォルダーに作成します。既定では変換結果を検証してから元アーカイブをゴミ箱へ移します。
     /// JPEGとJPEG XL以外の対応画像は、元画像とdistance=0、distance=1の出力から最小のものを収録します。
     /// </summary>
     /// <param name="context">-- より後ろの入力パスを受け取るためのコンテキストです。</param>
     /// <param name="dryRun">入力と出力の対応だけを表示します。</param>
     /// <param name="verbose">作業フォルダーと画像ごとの変換結果も表示します。</param>
     /// <param name="includeCb7">フォルダーの再帰検索で見つかったCB7も処理します。</param>
-    /// <param name="keepSource">CB7以外の元ファイルを変換後も保持します。CB7の入力はゴミ箱へ移して置き換えます。</param>
+    /// <param name="keepSource">CB7以外の元ファイルを変換後も保持します。CB7の入力は変換結果の検証後にゴミ箱へ移します。</param>
     /// <param name="jobs">同時に変換する画像の最大数です。既定は論理CPU数と4の小さい方です。</param>
     /// <param name="sevenZip">7z.exeの絶対パスです。</param>
+    /// <param name="output">出力ファイルのパスです。入力としてファイル1件を直接指定した場合に使えます。</param>
     /// <param name="paths">入力ファイルまたは再帰検索するフォルダーです。-- より後ろも入力パスとして扱います。</param>
     /// <returns>成功または対象なしは <c>0</c>、処理エラーは <c>1</c>、引数エラーは <c>2</c>、ユーザーによる中断は <c>130</c> です。</returns>
     /// <remarks>
@@ -57,6 +58,7 @@ internal static class Program
         bool keepSource,
         int? jobs = null,
         string sevenZip = DefaultSevenZip,
+        string? output = null,
         [Argument] params string[] paths)
     {
         using var cancellation = new CancellationTokenSource();
@@ -71,7 +73,7 @@ internal static class Program
                 throw new IOException("このコマンドはWindows用です。");
 
             var token = cancellation.Token;
-            var archives = ArchiveFinder.Find([.. paths, .. context.EscapedArguments], includeCb7, token);
+            var archives = ArchiveFinder.Find([.. paths, .. context.EscapedArguments], includeCb7, output, token);
             if (archives.Count == 0)
                 Log("対象のアーカイブは見つかりませんでした。");
             if (dryRun || archives.Count == 0)

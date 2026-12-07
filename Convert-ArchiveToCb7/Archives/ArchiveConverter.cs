@@ -25,7 +25,8 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
     /// <remarks>
     /// WindowsのSTAスレッドから呼び出します。出力先単位で排他制御し、検証後に既存の出力をゴミ箱へ移します。
     /// CB7以外の元アーカイブは、保持する設定の場合に元の場所に残します。
-    /// 入力がCB7の場合は、元のCB7をゴミ箱へ移した後に同じパスへ確定します。
+    /// 入力がCB7の場合は、保持する設定でも元のCB7をゴミ箱へ移します。入力と出力が同じ場合は、移動後に出力を確定します。
+    /// 出力先の親フォルダーが存在しない場合は、再圧縮の直前に作成します。
     /// 確定時のエラーによっては、検証済みのCB7が出力先または診断に表示した仮ファイルに残ります。
     /// </remarks>
     /// <exception cref="IOException">分割RARを指定したか、外部ツールの実行、画像の変換、排他制御、ファイル操作、またはゴミ箱への移動に失敗しました。</exception>
@@ -42,14 +43,14 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
         if (Directory.Exists(job.Destination))
             throw new IOException($"出力先に同名のフォルダーがあります。 {job.Destination}");
 
-        var parent = Path.GetDirectoryName(job.Source) ?? throw new IOException("入力の親フォルダーを取得できません。");
+        var destinationDirectory = Path.GetDirectoryName(job.Destination) ?? throw new IOException("出力先の親フォルダーを取得できません。");
         var temp = Path.GetFullPath(Environment.GetEnvironmentVariable("TEMP") ?? Path.GetTempPath());
         if (!Directory.Exists(temp))
             throw new DirectoryNotFoundException($"一時フォルダーを確認してください。 {temp}");
         var id = Guid.NewGuid().ToString("N");
         var workspace = Path.Combine(temp, $"cb7-work-{id}");
         var tree = Path.Combine(workspace, "tree");
-        var staged = Path.Combine(parent, $".cb7-part-{id}.tmp");
+        var staged = Path.Combine(destinationDirectory, $".cb7-part-{id}.tmp");
         var replacingInput = WindowsNames.Equals(job.Source, job.Destination);
         var keepStaged = false;
 
@@ -89,6 +90,7 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
                 }
 
                 progress.ReportStage($"CB7に再圧縮中 ({entries.Count:N0} 項目)");
+                Directory.CreateDirectory(destinationDirectory);
                 RunTool(sevenZip, tree, token, "a", "-t7z", "-mx=7", "-mtm=on", "-sccUTF-8", "-bsp0",
                     "-bso0", "--", staged, "*");
                 progress.ReportStage("CB7の整合性と収録内容を検証中");
@@ -103,7 +105,7 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
                 }
             }
 
-            if (!keepSource || replacingInput)
+            if (!keepSource || WindowsNames.Equals(Path.GetExtension(job.Source), ".cb7"))
             {
                 var original = new FileInfo(job.Source);
                 if (!original.Exists || original.Length != sourceLength || original.LastWriteTimeUtc != sourceTime ||
@@ -152,7 +154,7 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
         {
             try
             {
-                if (!keepStaged)
+                if (!keepStaged && Directory.Exists(destinationDirectory))
                     TryCleanup(staged, () => File.Delete(staged));
                 TryCleanup(workspace, () => RemoveWorkspace(workspace, temp));
             }
@@ -174,7 +176,7 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
         {
             if (File.GetAttributes(destination).HasFlag(FileAttributes.ReparsePoint))
                 throw new IOException($"出力先を通常のファイルとして扱えません。 {destination}");
-            Log($"警告 既存のCB7をゴミ箱へ移します。 {destination}");
+            Log($"警告 既存の出力ファイルをゴミ箱へ移します。 {destination}");
             RecycleBin.Send(destination);
         }
         File.Move(staged, destination);

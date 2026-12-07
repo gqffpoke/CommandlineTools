@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Convert-ArchiveToCb7": {
+      "commandName": "Project",
+      "commandLineArgs": "--help"
+    }
+  }
+}

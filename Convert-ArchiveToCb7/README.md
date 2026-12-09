@@ -44,10 +44,10 @@ Convert-ArchiveToCb7.exe --keep-source --output "D:/converted/foo.cb7" "D:/foo.z
 
 ### 画像変換
 
-- JPEGはJPEG XLへ可逆変換します
-- JPEG XLは可逆モードで再変換します
-- その他の画像は、JPEG XLへ可逆・非可逆変換し、元ファイルを含めた3ファイルの中から最小サイズのものを追加します
-  - 可逆のほうが小さいことがあるので
+- JPEG: JPEG XLに可逆変換します。
+- JPEG XL: 可逆モードで再変換します。
+- その他の対応画像: 可逆・非可逆のJPEG XLに変換します。
+- 画像ごとに最小の候補を追加します。同サイズなら元ファイル、次いで可逆変換の結果を優先します。
 
 ## オプション
 
@@ -58,6 +58,7 @@ Convert-ArchiveToCb7.exe --keep-source --output "D:/converted/foo.cb7" "D:/foo.z
 | `--include-cb7` | フォルダーの再帰検索で見つかったCB7も変換対象に含めます。既定では、フォルダー検索ではCB7を除外します。 |
 | `--keep-source` | CB7以外の元アーカイブを変換後も保持します。 |
 | `--output PATH` | 出力ファイルのパスを指定します。ファイル1件を直接指定した場合に使え、`--dry-run` で確認できます。 |
+| `--retry-without-jpeg-reconstruction` | JPEGのビット列復元データを生成できない場合に、そのデータを省いて一度だけ再試行します。この場合、元のJPEGをバイト単位で復元するためのデータは省略されます。 |
 | `--jobs N` | アーカイブ1件の中で同時に変換する画像数の上限です。1以上を指定します。既定は論理CPU数と4の小さい方です。 |
 | `--seven-zip PATH` | `7z.exe` の絶対パスを指定します。 |
 | `-h`、`--help` | ヘルプを表示します。 |

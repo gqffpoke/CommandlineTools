@@ -19,7 +19,8 @@ internal static class ProcessRunner
     /// <param name="arguments">シェルを介さず個別に渡すコマンドライン引数です。</param>
     /// <returns>終了コードが0のときの標準出力です。出力がなければ空文字列を返します。</returns>
     /// <remarks>標準入力は起動直後に閉じます。キャンセル時はプロセスツリーの停止を要求し、終了と出力の読み取りを待ちます。</remarks>
-    /// <exception cref="IOException">プロセスが0以外の終了コードを返したか、入出力の読み取りに失敗しました。</exception>
+    /// <exception cref="ToolExitException">プロセスが0以外の終了コードを返しました。標準出力と標準エラーを参照できます。</exception>
+    /// <exception cref="IOException">プロセスとの入出力に失敗しました。</exception>
     /// <exception cref="System.ComponentModel.Win32Exception">プロセスの起動または停止の要求に失敗しました。</exception>
     /// <exception cref="OperationCanceledException"><paramref name="token"/> によって実行が中断されました。</exception>
     internal static async Task<string> RunToolAsync(
@@ -70,8 +71,24 @@ internal static class ProcessRunner
         if (process.ExitCode != 0)
         {
             var details = string.IsNullOrWhiteSpace(stderr) ? stdout.Trim() : stderr.Trim();
-            throw new IOException($"{Path.GetFileName(executable)} が終了コード {process.ExitCode} を返しました。 {details}");
+            throw new ToolExitException(
+                $"{Path.GetFileName(executable)} が終了コード {process.ExitCode} を返しました。 {details}", stdout, stderr);
         }
         return stdout;
     }
+}
+
+/// <summary>外部ツールが0以外で終了し、その出力を確認できることを示します。</summary>
+/// <param name="message">ツール名、終了コード、診断を含むメッセージです。</param>
+/// <param name="standardOutput">プロセスが書き出した標準出力です。</param>
+/// <param name="standardError">プロセスが書き出した標準エラーです。</param>
+internal sealed class ToolExitException(string message, string standardOutput, string standardError) : IOException(message)
+{
+    /// <summary>失敗したプロセスの標準出力を取得します。</summary>
+    /// <value>読み取った標準出力です。書き込みがなければ空文字列です。</value>
+    internal string StandardOutput { get; } = standardOutput;
+
+    /// <summary>失敗したプロセスの標準エラーを取得します。</summary>
+    /// <value>読み取った標準エラーです。書き込みがなければ空文字列です。</value>
+    internal string StandardError { get; } = standardError;
 }

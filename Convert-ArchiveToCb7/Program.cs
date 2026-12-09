@@ -32,13 +32,14 @@ internal static class Program
     /// <summary>
     /// ZIP、CBZ、7z、RAR、CBR、CB7内の画像をJPEG XLに変換してCB7を作成します。
     /// 出力先を省略すると元と同じフォルダーに作成します。既定では変換結果を検証してから元アーカイブをゴミ箱へ移します。
-    /// JPEGとJPEG XL以外の対応画像は、元画像とdistance=0、distance=1の出力から最小のものを収録します。
+    /// 対応画像は元画像と変換結果を比較し、最小のものを収録します。同サイズなら元画像を優先します。
     /// </summary>
     /// <param name="context">-- より後ろの入力パスを受け取るためのコンテキストです。</param>
     /// <param name="dryRun">入力と出力の対応だけを表示します。</param>
     /// <param name="verbose">作業フォルダーと画像ごとの変換結果も表示します。</param>
     /// <param name="includeCb7">フォルダーの再帰検索で見つかったCB7も処理します。</param>
     /// <param name="keepSource">CB7以外の元ファイルを変換後も保持します。CB7の入力は変換結果の検証後にゴミ箱へ移します。</param>
+    /// <param name="retryWithoutJpegReconstruction">JPEGのビット列復元データを作れない場合に、そのデータを省いて一度だけ再試行します。</param>
     /// <param name="jobs">同時に変換する画像の最大数です。既定は論理CPU数と4の小さい方です。</param>
     /// <param name="sevenZip">7z.exeの絶対パスです。</param>
     /// <param name="output">出力ファイルのパスです。入力としてファイル1件を直接指定した場合に使えます。</param>
@@ -56,6 +57,7 @@ internal static class Program
         bool verbose,
         bool includeCb7,
         bool keepSource,
+        bool retryWithoutJpegReconstruction,
         int? jobs = null,
         string sevenZip = DefaultSevenZip,
         string? output = null,
@@ -85,7 +87,8 @@ internal static class Program
 
             if (!Path.IsPathFullyQualified(sevenZip) || !File.Exists(sevenZip))
                 throw new ArgumentException($"7z.exeの絶対パスを確認してください。 {sevenZip}");
-            var imageConverter = new ImageConverter(jobs ?? Math.Min(4, Environment.ProcessorCount), verbose, token);
+            var imageConverter = new ImageConverter(
+                jobs ?? Math.Min(4, Environment.ProcessorCount), verbose, retryWithoutJpegReconstruction, token);
             var archiveConverter = new ArchiveConverter(sevenZip, imageConverter, verbose, keepSource);
             var failed = false;
             var number = 0;

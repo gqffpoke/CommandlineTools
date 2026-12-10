@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Convert-ArchiveToCb7/Convert-ArchiveToCb7.csproj" />
+  <Project Path="New-Thumbnail/New-Thumbnail.csproj" />
 </Solution>

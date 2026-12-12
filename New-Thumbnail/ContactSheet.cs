@@ -11,7 +11,7 @@ namespace New_Thumbnail;
 /// <param name="Margin">外周の余白をピクセルで表した値です。</param>
 /// <param name="Gap">コマ間の余白をピクセルで表した値です。</param>
 /// <param name="Width">余白を含む出力幅をピクセルで表した値です。</param>
-/// <param name="Distance">libjxlの画質を指定する距離です。値が小さいほど高画質です。</param>
+/// <param name="Distance">libjxlの画質を0から15の距離で指定します。0は可逆で、正の値は小さいほど高画質です。</param>
 internal readonly record struct SheetOptions(int Columns, int Rows, int Margin, int Gap, int Width, double Distance)
 {
     /// <summary>外周と間隔を差し引いた、すべての列のコマの幅の合計です。</summary>
@@ -27,8 +27,8 @@ internal readonly record struct SheetOptions(int Columns, int Rows, int Margin, 
             throw new ArgumentException("--marginと--gapは0以上にしてください。");
         if (Width > 8192 || FrameWidthTotal < 3L * Columns)
             throw new ArgumentException("--widthは8192以下とし、余白と間隔を引いた後も各列に3ピクセル以上を確保してください。");
-        if (!double.IsFinite(Distance) || Distance is < 0.01 or > 15)
-            throw new ArgumentException("--distanceには0.01から15までの数値を指定してください。");
+        if (!double.IsFinite(Distance) || Distance is < 0 or > 15)
+            throw new ArgumentException("--distanceには0から15までの数値を指定してください。");
     }
 }
 
@@ -162,10 +162,12 @@ internal static class ContactSheet
                 "-threads:v", "1", "-an", "-sn", "-dn", "-i", relativeSource,
             ]);
         }
+        // FFmpegが引数をfloatへ変換しても、ごく小さい正の値を可逆の0と区別する。
+        var distance = options.Distance is > 0 and < 0.01 ? 0.01 : options.Distance;
         arguments.AddRange(
         [
             "-/filter_complex", filterPath, "-map", "[out]", "-frames:v", "1", "-c:v", "libjxl", "-pix_fmt", "rgb24",
-            "-distance", options.Distance.ToString("G", CultureInfo.InvariantCulture), "-effort", "9",
+            "-distance", distance.ToString("G", CultureInfo.InvariantCulture), "-effort", "9",
             "-n", "-f", "image2", "-update", "1", staged,
         ]);
         return arguments;

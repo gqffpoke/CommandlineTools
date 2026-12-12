@@ -29,16 +29,19 @@ internal static class Program
         ConsoleApp.Run(args, Run);
     }
 
-    /// <summary>動画の場面を時系列順に並べたJPEG XLを作成します。バージョンは -v または --version で表示します。</summary>
+    /// <summary>
+    /// 動画の場面を時系列順に並べたJPEG XLを作成します。~/.config/new-thumbnail/config で寸法と画質の既定値を設定できます。
+    /// バージョンは -v または --version で表示します。
+    /// </summary>
     /// <param name="context">区切りの -- より後ろに指定された入力パスを受け取るコンテキストです。</param>
     /// <param name="recursive">フォルダー内のサブフォルダーも検索します。</param>
     /// <param name="overwrite">生成に成功したら既存の出力を置き換えます。</param>
-    /// <param name="columns">-c, コマの列数です。既定は4です。</param>
-    /// <param name="rows">-r, コマの行数です。既定は4です。</param>
-    /// <param name="margin">-m, 外周の余白をピクセルで指定します。既定は9です。</param>
-    /// <param name="gap">-g, コマ間の余白をピクセルで指定します。既定は8です。</param>
-    /// <param name="width">-w, 余白込みの完成幅をピクセルで指定します。既定は2042です。</param>
-    /// <param name="distance">-d, JPEG XLの画質を距離で指定します。0.01から15までで、既定は1です。</param>
+    /// <param name="columns">-c, コマの列数です。設定ファイルで省略した場合の既定は6です。</param>
+    /// <param name="rows">-r, コマの行数です。設定ファイルで省略した場合の既定は6です。</param>
+    /// <param name="margin">-m, 外周の余白をピクセルで指定します。設定ファイルで省略した場合の既定は9です。</param>
+    /// <param name="gap">-g, コマ間の余白をピクセルで指定します。設定ファイルで省略した場合の既定は8です。</param>
+    /// <param name="width">-w, 余白込みの完成幅をピクセルで指定します。設定ファイルで省略した場合の既定は2000です。</param>
+    /// <param name="distance">-d, JPEG XLの画質を0から15の距離で指定します。0は可逆で、設定ファイルで省略した場合の既定は1です。</param>
     /// <param name="output">-o, 出力ファイルのパスです。動画ファイル1件を直接指定した場合に使えます。</param>
     /// <param name="paths">入力動画またはフォルダーのパスです。</param>
     /// <returns>成功は <c>0</c>、処理失敗は <c>1</c>、引数の誤りは <c>2</c>、中断は <c>130</c> です。</returns>
@@ -48,12 +51,12 @@ internal static class Program
         ConsoleAppContext context,
         bool recursive,
         bool overwrite,
-        int columns = 4,
-        int rows = 4,
-        int margin = 9,
-        int gap = 8,
-        int width = 2042,
-        double distance = 1,
+        int? columns = null,
+        int? rows = null,
+        int? margin = null,
+        int? gap = null,
+        int? width = null,
+        double? distance = null,
         string? output = null,
         [Argument] params string[] paths)
     {
@@ -65,7 +68,14 @@ internal static class Program
                 throw new IOException("このコマンドはWindows用です。");
 
             var token = cancellation.Token;
-            var options = new SheetOptions(columns, rows, margin, gap, width, distance);
+            var defaults = SheetConfig.Read();
+            var options = new SheetOptions(
+                columns ?? defaults.Columns,
+                rows ?? defaults.Rows,
+                margin ?? defaults.Margin,
+                gap ?? defaults.Gap,
+                width ?? defaults.Width,
+                distance ?? defaults.Distance);
             options.Validate();
             var jobs = InputFinder.Find([.. paths, .. context.EscapedArguments], output, overwrite, recursive, token);
 

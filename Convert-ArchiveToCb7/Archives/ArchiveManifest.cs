@@ -30,6 +30,12 @@ internal static class ArchiveManifest
         var directory = Path.GetDirectoryName(archive) ?? throw new IOException("アーカイブの親フォルダーがありません。");
         var listing = RunTool(sevenZip, directory, token, "l", "-slt", "-sccUTF-8", "-bsp0", "-p-", "--", archive)
             .Replace("\r\n", "\n", StringComparison.Ordinal);
+        return ParseListing(listing, archive, expectedTypes, token);
+    }
+
+    internal static Dictionary<string, long> ParseListing(
+        string listing, string archive, string[] expectedTypes, CancellationToken token)
+    {
         const string separator = "\n----------\n";
         var endOfHeader = listing.IndexOf(separator, StringComparison.Ordinal);
         if (endOfHeader < 0)

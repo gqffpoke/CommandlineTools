@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Convert-ArchiveToCb7.Tests/Convert-ArchiveToCb7.Tests.csproj" />
   <Project Path="Convert-ArchiveToCb7/Convert-ArchiveToCb7.csproj" />
   <Project Path="Convert-Video.Tests/Convert-Video.Tests.csproj" />
   <Project Path="Convert-Video/Convert-Video.csproj" />

@@ -18,6 +18,8 @@ namespace Convert_ArchiveToCb7.Archives;
 /// <param name="keepSource">CB7以外の元アーカイブをゴミ箱へ移さずに保持する場合は <see langword="true" /> です。</param>
 internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConverter, bool verbose, bool keepSource)
 {
+    internal Action<string> Recycle { get; init; } = RecycleBin.Send;
+
     /// <summary>アーカイブ1件を変換し、整合性と収録内容を確認したCB7を指定されたパスに確定します。</summary>
     /// <param name="job">入力、出力先、許容する入力形式を指定した変換計画です。</param>
     /// <param name="progress">処理中の工程と画像の完了枚数の表示先です。</param>
@@ -136,7 +138,7 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
                 progress.ReportStage("元アーカイブをゴミ箱へ移動中");
                 try
                 {
-                    RecycleBin.Send(job.Source);
+                    Recycle(job.Source);
                 }
                 catch (Exception error) when (IsOperationalError(error))
                 {
@@ -191,7 +193,7 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
     /// <param name="destination">最終パスです。同名の出力があれば先にゴミ箱へ移します。</param>
     /// <exception cref="IOException">既存の出力が再解析ポイントか、ゴミ箱への移動を確認できないか、仮ファイルを確定できません。</exception>
     /// <exception cref="System.Runtime.InteropServices.COMException">既存の出力をゴミ箱へ移す際にWindows Shellの呼び出しが失敗しました。</exception>
-    private static void PublishArchive(string staged, string destination)
+    private void PublishArchive(string staged, string destination)
     {
         if (File.Exists(destination))
         {
@@ -201,7 +203,7 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
             }
 
             Log($"警告 既存の出力ファイルをゴミ箱へ移します。 {destination}");
-            RecycleBin.Send(destination);
+            Recycle(destination);
         }
 
         File.Move(staged, destination);

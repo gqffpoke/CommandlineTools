@@ -106,8 +106,13 @@ internal sealed class ImageConverter
     /// <exception cref="OperationCanceledException"><paramref name="token"/> によってヘルプの取得が中断されました。</exception>
     private static Dictionary<string, ImageMode> ReadImageModes(string cjxl, CancellationToken token)
     {
-        const string prefix = "the input can be ";
         var help = RunTool(cjxl, Environment.CurrentDirectory, token, "--help");
+        return ParseImageModes(help);
+    }
+
+    internal static Dictionary<string, ImageMode> ParseImageModes(string help)
+    {
+        const string prefix = "the input can be ";
         var line = help.Split('\n').Select(value => value.Trim()).FirstOrDefault(value => value.StartsWith(prefix, StringComparison.Ordinal));
         if (line is null)
             throw new IOException("cjxl --help から入力形式を判定できませんでした。");
@@ -136,7 +141,9 @@ internal sealed class ImageConverter
     /// <returns>変換対象の計画です。利用可能な入力形式に該当するファイルがなければ空のリストを返します。</returns>
     /// <remarks>対応外の画像は変換計画から外し、既知の画像拡張子には元のまま収録する旨を出力します。</remarks>
     /// <exception cref="IOException">予定した変換先が既存項目または別の画像の変換先と衝突しています。</exception>
-    internal List<ImageJob> PlanImages(Dictionary<string, long> entries)
+    internal List<ImageJob> PlanImages(Dictionary<string, long> entries) => PlanImages(entries, imageModes);
+
+    internal static List<ImageJob> PlanImages(Dictionary<string, long> entries, Dictionary<string, ImageMode> modes)
     {
         var names = new HashSet<string>(entries.Keys, WindowsNames);
         var plan = new List<ImageJob>();
@@ -145,7 +152,7 @@ internal sealed class ImageConverter
             if (size < 0)
                 continue;
             var extension = Path.GetExtension(path);
-            if (!imageModes.TryGetValue(extension, out var mode))
+            if (!modes.TryGetValue(extension, out var mode))
             {
                 if (ImageExtensions.Contains(extension))
                     Log($"警告 cjxlの対象外として元の画像を収録します。 {path}");
@@ -249,7 +256,7 @@ internal sealed class ImageConverter
             candidates.Add((lossyPath, lossySize, "distance=1"));
         }
 
-        var selected = candidates.MinBy(candidate => candidate.Size);
+        var selected = SelectSmallest(candidates);
         var keptOriginal = selected.Path == input;
         if (!keptOriginal)
             ReplaceImage(input, output, selected.Path);
@@ -263,6 +270,9 @@ internal sealed class ImageConverter
         var selection = $"{selected.Name}を採用。{sizes}";
         return new ImageResult(keptOriginal ? image.Source : image.Destination, selected.Size, selection);
     }
+
+    internal static (string Path, long Size, string Name) SelectSmallest(
+        List<(string Path, long Size, string Name)> candidates) => candidates.MinBy(candidate => candidate.Size);
 
     /// <summary>指定された変換オプションを使って、1枚分のJPEG XL候補を生成します。</summary>
     /// <param name="input">変換する画像の絶対パスです。</param>

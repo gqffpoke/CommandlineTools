@@ -18,13 +18,13 @@ internal ref struct ConfigParser
         config = new([], new(StringComparer.Ordinal));
     }
 
-    public static FontConfig Parse(byte[] bytes)
+    public static FontConfig Parse(byte[] bytes, bool usercss = false)
     {
         _ = new UTF8Encoding(false, true).GetCharCount(bytes);
         try
         {
             var reader = new ConfigParser(bytes);
-            return reader.ReadConfig();
+            return reader.ReadConfig(usercss);
         }
         catch (VYaml.YamlException ex)
         {
@@ -32,7 +32,7 @@ internal ref struct ConfigParser
         }
     }
 
-    private FontConfig ReadConfig()
+    private FontConfig ReadConfig(bool usercss)
     {
         parser.SkipHeader();
         Begin(MappingStart, "$");
@@ -42,6 +42,7 @@ internal ref struct ConfigParser
             var key = Key(keys, "$");
             switch (key)
             {
+                case "usercss": ReadMetadata(); break;
                 case "groups": ReadGroups(); break;
                 case "fonts": ReadFonts(); break;
                 default: throw Error(key, "未知の項目です。");
@@ -54,12 +55,41 @@ internal ref struct ConfigParser
             throw Error("$", "複数のドキュメントは使用できません。");
         }
 
-        ConfigValidator.Validate(config, errors);
+        ConfigValidator.Validate(config, errors, usercss);
         if (errors.Count > 0)
         {
             throw new InvalidDataException(string.Join(Environment.NewLine, errors));
         }
         return config;
+    }
+
+    private void ReadMetadata()
+    {
+        Begin(MappingStart, "usercss");
+        HashSet<string> keys = [];
+        var meta = config.UserCss;
+        while (parser.CurrentEventType != MappingEnd)
+        {
+            string key = Key(keys, "usercss");
+            string path = $"usercss.{key}";
+            string value = Scalar(path);
+            ConfigValidator.CheckMetadata(path, value, errors);
+            meta = key switch
+            {
+                "name" => meta with { Name = value },
+                "namespace" => meta with { Namespace = value },
+                "version" => meta with { Version = value },
+                "description" => meta with { Description = value },
+                "author" => meta with { Author = value },
+                "homepageURL" => meta with { HomepageUrl = value },
+                "supportURL" => meta with { SupportUrl = value },
+                "updateURL" => meta with { UpdateUrl = value },
+                "license" => meta with { License = value },
+                _ => throw Error(path, "未知の項目です。")
+            };
+        }
+        config.UserCss = meta;
+        parser.Read();
     }
 
     private void ReadGroups()
@@ -73,6 +103,8 @@ internal ref struct ConfigParser
             Begin(MappingStart, path);
             HashSet<string> keys = [];
             string target = "";
+            string? label = null;
+            List<string> alternatives = [];
             List<string> families = [];
             while (parser.CurrentEventType != MappingEnd)
             {
@@ -80,12 +112,14 @@ internal ref struct ConfigParser
                 switch (key)
                 {
                     case "target": target = Scalar(path + ".target"); break;
+                    case "label": label = Scalar(path + ".label"); break;
+                    case "alternatives": alternatives = Names(path + ".alternatives"); break;
                     case "families": families = Names(path + ".families"); break;
                     default: throw Error($"{path}.{key}", "未知の項目です。");
                 }
             }
             parser.Read();
-            config.Groups.Add(new(name, target, families));
+            config.Groups.Add(new(name, target, families, label, alternatives));
         }
         parser.Read();
     }
@@ -101,9 +135,15 @@ internal ref struct ConfigParser
             Begin(MappingStart, path);
             HashSet<string> styles = [];
             List<Face> faces = [];
+            string? label = null;
             while (parser.CurrentEventType != MappingEnd)
             {
                 var key = Key(styles, path);
+                if (key == "label")
+                {
+                    label = Scalar(path + ".label");
+                    continue;
+                }
                 var style = key switch
                 {
                     "normal" => Style.Normal,
@@ -117,7 +157,7 @@ internal ref struct ConfigParser
             {
                 errors.Add($"{path}.normal: 必須です。");
             }
-            config.Fonts.Add(name, faces.OrderBy(f => f.Style).ThenBy(f => f.Min).ToList());
+            config.Fonts.Add(name, new(label, faces.OrderBy(f => f.Style).ThenBy(f => f.Min).ToList()));
             parser.Read();
         }
         parser.Read();

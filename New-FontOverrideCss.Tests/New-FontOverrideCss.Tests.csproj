@@ -8,5 +8,7 @@
   <ItemGroup>
     <PackageReference Include="TUnit" Version="1.76.28" />
     <ProjectReference Include="../New-FontOverrideCss/New-FontOverrideCss.csproj" />
+    <None Include="../New-FontOverrideCss/config.example.yaml;../New-FontOverrideCss/output.example.css;../New-FontOverrideCss/output.example.user.css"
+          Link="Examples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

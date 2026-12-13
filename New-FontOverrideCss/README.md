@@ -1,7 +1,7 @@
 # New-FontOverrideCss
 
 サイトが指定したファミリー名に、手元のフォントを割り当てる Windows 用 CLI。
-通常の CSS を生成します。フォントファイルの配布やブラウザ設定の変更は行いません。
+通常の CSS または Stylus 用の UserCSS を生成します。フォントの配布やブラウザ設定の変更は行いません。
 
 ## 使い始める
 
@@ -15,7 +15,7 @@ New-FontOverrideCss inspect "UD新ゴ"
 New-FontOverrideCss --check-fonts -o override.css
 ```
 
-サンプルでは UD新ゴNT、Inter、UD黎ミン、UDEV Gothic NF を使用します。
+サンプルの既定値は UD新ゴNT、Inter、UD黎ミン、Garamond、UDEV Gothic NF です。
 各グループの `target` を変更すると、ほかの定義に切り替えられます。
 環境に合わせて名前を確認し、不要なグループを削除してください。
 未使用のフォント定義は残せます。
@@ -23,7 +23,7 @@ New-FontOverrideCss --check-fonts -o override.css
 ## CLI
 
 ```powershell
-New-FontOverrideCss [-c <path>] [-o <path>] [--overwrite] [--check-fonts]
+New-FontOverrideCss [-c <path>] [-o <path>] [--overwrite] [--check-fonts] [--usercss]
 New-FontOverrideCss inspect [query]
 New-FontOverrideCss --help
 New-FontOverrideCss --version
@@ -94,7 +94,54 @@ DirectWrite で取得した実フェイスを対象とし、合成された斜�
 CSS はグループ・ファミリーの記述順、normal → italic → oblique、ウェイト昇順で出力します。
 UTF-8 BOMなし、LF、スペース2個で、日時やコメントを含みません。
 
-## Stylus とブラウザでの確認
+## Stylus 用の UserCSS
+
+```powershell
+New-FontOverrideCss --usercss -o override.user.css --overwrite
+```
+
+出力形式は `--usercss` で切り替えます。拡張子だけでは切り替わりません。
+既存の YAML でも各グループの `target` と **Disabled**（そのグループの置換を停止）を選べます。
+選択肢を増やすには、次のように `alternatives` に追加のフォント識別子を並べます。
+
+```yaml
+usercss:
+  name: Font Override
+  namespace: New-FontOverrideCss
+  version: 1.0.0
+groups:
+  latin-sans:
+    label: 欧文サンセリフ体
+    target: inter
+    alternatives: [roboto]
+    families: [Arial, Helvetica]
+fonts:
+  inter:
+    label: Inter
+    normal:
+      400: Inter-Regular
+  roboto:
+    label: Roboto
+    normal:
+      400: Roboto-Regular
+```
+
+- 通常の CSS には `target` だけを使います。`--check-fonts` は UserCSS 出力時に限り追加候補も確認します。どちらの形式でも明示した設定の妥当性を検証します。
+- `alternatives` には `target` や同じ識別子を重ねて指定できません。どのグループからも参照されないフォントは出力しません。
+- `label` を省略すると識別子が表示名になります。グループ名同士、各グループ内の選択肢同士は大文字小文字を区別せず一意にします。フォントの表示名には `Disabled` と末尾の `*` を使えません。
+- `usercss` は省略可能です。上の例が既定値です。任意で `description`、`author`、`license`、`homepageURL`、`supportURL`、`updateURL` を指定できます。URL は HTTP または HTTPS の絶対 URL にします。
+- `@preprocessor` は `less` 固定です。グループごとに `@var select` を生成し、識別子を変数名や選択肢の内部名に変換します。Stylus が LESS を展開するため、CLI に Node.js は不要です。既定の選択で展開したルール数は通常の CSS と同じです。
+
+### インストールと更新
+
+1. Firefox では Ctrl+O で `override.user.css` を開きます。Chromium 系では拡張機能の詳細でファイル URL へのアクセスを許可します。直接開けない場合は Stylus の管理画面にファイルをドロップします。
+2. インストールして、Stylus の設定画面でグループごとにフォントを選びます。通常の CSS をすでに適用している場合は二重適用を避けるため停止します。
+3. 編集中はインストール画面で Live Reload を有効にし、元ファイルとインストール画面のタブを開いたまま YAML を編集して上のコマンドを再実行します。変更が反映されない場合はファイルを開き直して手動で更新します。
+
+同じスタイルとして更新するには `name` と `namespace` を維持します。保存した選択を引き継ぐにはグループとフォントの識別子を変えず、表示名だけを `label` で変更します。
+保存済みの選択が有効な場合、新しい `target` より優先されます。配布先からの更新には `updateURL` を指定し、公開時に `version` を手動で上げます。CLI は自動採番しません。
+
+## 通常の CSS を Stylus とブラウザで確認する
 
 1. `New-FontOverrideCss --check-fonts | Set-Clipboard` で生成し、終了コードが0であることを確認します。
 2. Stylusで通常のスタイルを新規作成し、CSSを貼り付けて適用範囲を選び、保存します。UserCSSメタデータは含みません。
@@ -131,8 +178,17 @@ try { dotnet run --project New-FontOverrideCss.Tests } finally { Remove-Item Env
 
 Windows で `win-x64` 向けに Publish すると、発行した実行ファイルが
 [config.example.yaml](config.example.yaml) を読み、プロジェクト直下の
-[output.example.css](output.example.css) を上書きします。
+[output.example.css](output.example.css) と [output.example.user.css](output.example.user.css) を上書きします。
 生成時にフォントの存在確認は行いません。生成に失敗すると Publish も失敗します。
 
 環境変数はCLI統合テストの実行対象だけを変更します。実行ファイルの自動配置は行いません。
+
+任意の互換性テストは Publish 後に Node.js 24 と tar.exe を使って実行します。
+
+```powershell
+node New-FontOverrideCss.Tests/UserCss/verify-usercss.mjs
+```
+
+初回は Stylus v2.4.19 の Firefox 版と Chromium 版を取得し、SHA-256 を確認してテストプロジェクトの `obj/usercss` にキャッシュします。
+両配布版のパーサーとコンパイラーで全選択パターンを検証します。サンプルの構成を変えた場合はスクリプト内の期待値も確認してください。
 未検証の項目と次期機能は [TODO.md](TODO.md) にまとめています。

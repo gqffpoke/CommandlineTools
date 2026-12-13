@@ -13,23 +13,20 @@ internal static class CssGenerator
         {
             foreach (var family in group.Families)
             {
-                foreach (var face in config.Fonts[group.Target])
+                foreach (var face in config.Fonts[group.Target].Faces)
                 {
                     if (css.Length > 0)
                     {
                         css.Append('\n');
                     }
 
-                    css.Append("@font-face {\n  font-family: ").Append(Quote(family))
-                        .Append(";\n  src: ").AppendJoin(", ", face.Sources.Select(name => $"local({Quote(name)})"))
-                        .Append(";\n  font-weight: ").Append(face.Weight.Replace('-', ' '))
+                    css.Append("@font-face {\n  font-family: ").Append(CssSyntax.Quote(family))
+                        .Append(";\n  src: ").Append(CssSyntax.Sources(face))
+                        .Append(";\n  font-weight: ").Append(CssSyntax.Weight(face))
                         .Append(";\n  font-style: ").Append(face.Descriptor).Append(";\n}\n");
                 }
             }
         }
         return css.ToString();
     }
-
-    private static string Quote(string name) =>
-        "\"" + name.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
 }

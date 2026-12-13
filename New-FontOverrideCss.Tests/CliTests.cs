@@ -7,6 +7,23 @@ namespace New_FontOverrideCss.Tests;
 public sealed class CliTests
 {
     [Test]
+    public async Task FormatIsExplicitAndIndependentOfExtension()
+    {
+        using var box = new Sandbox();
+        File.WriteAllText(box.FilePath("config.yaml"), "usercss: {}\n" + Valid);
+        var normal = await box.Run("-o", "test.user.css");
+        await Assert.That(normal.Code).IsEqualTo(0);
+        await Assert.That(File.ReadAllText(box.FilePath("test.user.css"))).IsEqualTo(CssGenerator.Generate(Parse(Valid)));
+        var user = await box.Run("--usercss");
+        await Assert.That(user.Code).IsEqualTo(0);
+        await Assert.That(user.Output).StartsWith("/* ==UserStyle==\n");
+        await Assert.That(user.Output.Contains('\r')).IsFalse();
+        var file = await box.Run("--usercss", "-o", "test.css");
+        await Assert.That(file.Code).IsEqualTo(0);
+        await Assert.That(File.ReadAllBytes(box.FilePath("test.css")).SequenceEqual(Encoding.UTF8.GetBytes(user.Output))).IsTrue();
+    }
+
+    [Test]
     public async Task DoesNotCreateMissingParent()
     {
         using var box = new Sandbox();

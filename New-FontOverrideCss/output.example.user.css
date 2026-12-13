@@ -1,0 +1,320 @@
+/* ==UserStyle==
+@name           Font Override
+@namespace      New-FontOverrideCss
+@version        1.0.0
+@preprocessor   less
+
+@var select group_japanese_sans "日本語ゴシック体" {
+  "font_ud_shin_go_nt:UD新ゴNT*": "font_ud_shin_go_nt",
+  "font_gen_interface_jp:Gen Interface JP": "font_gen_interface_jp",
+  "font_noto_sans_jp:Noto Sans JP": "font_noto_sans_jp",
+  "off:Disabled": "off"
+}
+
+@var select group_latin_sans "欧文サンセリフ体" {
+  "font_inter:Inter*": "font_inter",
+  "off:Disabled": "off"
+}
+
+@var select group_japanese_serif "日本語明朝体" {
+  "font_ud_reimin:UD黎ミン*": "font_ud_reimin",
+  "font_noto_serif_jp:Noto Serif JP": "font_noto_serif_jp",
+  "off:Disabled": "off"
+}
+
+@var select group_latin_serif "欧文セリフ体" {
+  "font_garamond:Garamond*": "font_garamond",
+  "off:Disabled": "off"
+}
+
+@var select group_monospace "等幅フォント" {
+  "font_udev_gothic_nf:UDEV Gothic NF*": "font_udev_gothic_nf",
+  "font_cascadia_mono:Cascadia Mono": "font_cascadia_mono",
+  "off:Disabled": "off"
+}
+==/UserStyle== */
+
+// Common mixin
+
+.face(@family; @weight; @style; @src) {
+  @font-face {
+    font-family: @family;
+    src: @src;
+    font-weight: @weight;
+    font-style: @style;
+  }
+}
+
+// Fonts
+
+.apply(font_ud_shin_go_nt; @family) {
+  .face(@family; 100 300; normal; local("PUDShinGoNTPr6N-Light"););
+  .face(@family; 400; normal; local("PUDShinGoNTPr6N-Regular"););
+  .face(@family; 500; normal; local("PUDShinGoNTPr6N-Medium"););
+  .face(@family; 600; normal; local("PUDShinGoNTPr6N-DeBold"););
+  .face(@family; 700; normal; local("PUDShinGoNTPr6N-Bold"););
+  .face(@family; 800; normal; local("PUDShinGoNTPr6N-Heavy"););
+  .face(@family; 900; normal; local("PUDShinGoNTPr6N-Ultra"););
+}
+
+.apply(font_gen_interface_jp; @family) {
+  .face(@family; 100; normal; local("GenInterfaceJP-Thin"););
+  .face(@family; 200; normal; local("GenInterfaceJP-ExtraLight"););
+  .face(@family; 300; normal; local("GenInterfaceJP-Light"););
+  .face(@family; 400; normal; local("GenInterfaceJP-Regular"););
+  .face(@family; 500; normal; local("GenInterfaceJP-Medium"););
+  .face(@family; 600; normal; local("GenInterfaceJP-SemiBold"););
+  .face(@family; 700; normal; local("GenInterfaceJP-Bold"););
+  .face(@family; 800 900; normal; local("GenInterfaceJP-ExtraBold"););
+}
+
+.apply(font_noto_sans_jp; @family) {
+  .face(@family; 100; normal; local("Noto-Sans-JP-Thin"););
+  .face(@family; 200; normal; local("Noto-Sans-JP-Light"););
+  .face(@family; 300; normal; local("Noto-Sans-JP-DemiLight"););
+  .face(@family; 400; normal; local("Noto-Sans-JP"););
+  .face(@family; 500 600; normal; local("Noto-Sans-JP-Medium"););
+  .face(@family; 700; normal; local("Noto-Sans-JP-Bold"););
+  .face(@family; 800 900; normal; local("Noto-Sans-JP-Black"););
+}
+
+.apply(font_inter; @family) {
+  .face(@family; 100; normal; local("InterVariable-Text-Thin"), local("Inter-Thin"););
+  .face(@family; 200; normal; local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight"););
+  .face(@family; 300; normal; local("InterVariable-Text-Light"), local("Inter-Light"););
+  .face(@family; 400; normal; local("InterVariable-Text"), local("Inter-Regular"););
+  .face(@family; 500; normal; local("InterVariable-Text-Medium"), local("Inter-Medium"););
+  .face(@family; 600; normal; local("InterVariable-Text-SemiBold"), local("Inter-SemiBold"););
+  .face(@family; 700; normal; local("InterVariable-Text-Bold"), local("Inter-Bold"););
+  .face(@family; 800; normal; local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold"););
+  .face(@family; 900; normal; local("InterVariable-Text-Black"), local("Inter-Black"););
+
+  .face(@family; 100; italic; local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic"););
+  .face(@family; 200; italic; local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic"););
+  .face(@family; 300; italic; local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic"););
+  .face(@family; 400; italic; local("InterVariableItalic-Text-Italic"), local("Inter-Italic"););
+  .face(@family; 500; italic; local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic"););
+  .face(@family; 600; italic; local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic"););
+  .face(@family; 700; italic; local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic"););
+  .face(@family; 800; italic; local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic"););
+  .face(@family; 900; italic; local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic"););
+}
+
+.apply(font_ud_reimin; @family) {
+  .face(@family; 100 300; normal; local("PUDReiminPr6N-Light"););
+  .face(@family; 400; normal; local("PUDReiminPr6N-Regular"););
+  .face(@family; 500; normal; local("PUDReiminPr6N-Medium"););
+  .face(@family; 700; normal; local("PUDReiminPr6N-Bold"););
+  .face(@family; 800; normal; local("PUDReiminPr6N-ExBold"););
+  .face(@family; 900; normal; local("PUDReiminPr6N-Heavy"););
+}
+
+.apply(font_noto_serif_jp; @family) {
+  .face(@family; 100 200; normal; local("Noto-Serif-JP-ExtraLight"););
+  .face(@family; 300; normal; local("Noto-Serif-JP-Light"););
+  .face(@family; 400; normal; local("Noto-Serif-JP"););
+  .face(@family; 500; normal; local("Noto-Serif-JP-Medium"););
+  .face(@family; 600; normal; local("Noto-Serif-JP-SemiBold"););
+  .face(@family; 700; normal; local("Noto-Serif-JP-Bold"););
+  .face(@family; 800 900; normal; local("Noto-Serif-JP-Black"););
+}
+
+.apply(font_garamond; @family) {
+  .face(@family; 400; normal; local("Garamond"););
+  .face(@family; 700; normal; local("Garamond-Bold"););
+
+  .face(@family; 400; italic; local("Garamond-Italic"););
+}
+
+.apply(font_udev_gothic_nf; @family) {
+  .face(@family; 400; normal; local("UDEVGothicNF-Regular"););
+  .face(@family; 700; normal; local("UDEVGothicNF-Bold"););
+
+  .face(@family; 400; italic; local("UDEVGothicNF-Italic"););
+  .face(@family; 700; italic; local("UDEVGothicNF-BoldItalic"););
+}
+
+.apply(font_cascadia_mono; @family) {
+  .face(@family; 400; normal; local("CascadiaMonoRoman"););
+  .face(@family; 700; normal; local("CascadiaMonoRoman-Bold"););
+}
+
+.apply(off; @family) {}
+
+// Groups
+
+@families_japanese_sans:
+  "MS PGothic",
+  "MS Pゴシック",
+  "ＭＳ Ｐゴシック",
+  "MS UI Gothic",
+  "MS UIゴシック",
+  "Meiryo",
+  "メイリオ",
+  "Meiryo UI",
+  "メイリオ UI",
+  "Yu Gothic",
+  "YuGothic",
+  "YuGothic-Regular",
+  "游ゴシック",
+  "Original Yu Gothic",
+  "CustomYuGothicM",
+  "MyYuGothicM",
+  "Yu Gothic Light",
+  "Yu Gothic-Light",
+  "YuGothic Light",
+  "YuGothic-Light",
+  "游ゴシック Light",
+  "游ゴシック-Light",
+  "Yu Gothic M",
+  "Yu Gothic-M",
+  "Yu GothicM",
+  "Yu Gothic Medium",
+  "Yu Gothic-Medium",
+  "YuGothic M",
+  "YuGothic-M",
+  "YuGothicM",
+  "YuGothic Medium",
+  "YuGothic-Medium",
+  "游ゴシック M",
+  "游ゴシック-M",
+  "游ゴシックM",
+  "游ゴシック Medium",
+  "游ゴシック-Medium",
+  "Yu Gothic Bold",
+  "Yu Gothic-Bold",
+  "YuGothic Bold",
+  "YuGothic-Bold",
+  "游ゴシック Bold",
+  "游ゴシック-Bold",
+  "游ゴシック UI",
+  "Yu Gothic UI",
+  "YuGothic UI",
+  "YuGothicUI",
+  "BIZ UDPゴシック",
+  "BIZ UDPGothic",
+  "UD Digi Kyokasho NP-R",
+  "UD Digi Kyokasho NP-B",
+  "Osaka",
+  "Source Han Sans JP",
+  "Microsoft YaHei",
+  "Microsoft YaHei UI",
+  "微软雅黑",
+  "微软雅黑 UI",
+  "Microsoft JhengHei",
+  "Microsoft JhengHei UI",
+  "MicrosoftJhengHeiRegular",
+  "微軟正黑體",
+  "微軟正黑體 UI",
+  "PingFang SC",
+  "PingFang TC",
+  "PingFang HK",
+  "苹方-简",
+  "蘋方-繁",
+  "蘋方-港",
+  "Hiragino Sans GB",
+  "冬青黑体简体中文",
+  "SimHei",
+  "黑体",
+  "system-ui",
+  "-apple-system",
+  "BlinkMacSystemFont",
+  "ui-sans-serif",
+  "X-LocaleSpecific",
+  "X-LocaleSpecific-Light",
+  "X-LocaleSpecific-Extrabold";
+
+each(@families_japanese_sans, {
+  .apply(@group_japanese_sans; @value);
+});
+
+@families_latin_sans:
+  "Arial",
+  "Helvetica",
+  "Helvetica Neue",
+  "Lucida Grande",
+  "Lucida Sans Unicode",
+  "Open Sans",
+  "Roboto",
+  "Segoe UI",
+  "Tahoma",
+  "Titillium Text",
+  "Titillium Web",
+  "TitilliumText22LRegular",
+  "Trebuchet MS",
+  "Verdana";
+
+each(@families_latin_sans, {
+  .apply(@group_latin_sans; @value);
+});
+
+@families_japanese_serif:
+  "MS P明朝",
+  "ＭＳ Ｐ明朝",
+  "MS PMincho",
+  "MS 明朝",
+  "ＭＳ 明朝",
+  "MS Mincho",
+  "HGS明朝E",
+  "HGSMinchoE",
+  "Yu Mincho",
+  "YuMincho",
+  "游明朝",
+  "Source Han Serif JP",
+  "ui-serif";
+
+each(@families_japanese_serif, {
+  .apply(@group_japanese_serif; @value);
+});
+
+@families_latin_serif:
+  "Times",
+  "Times New Roman",
+  "Georgia",
+  "Cambria",
+  "Palatino",
+  "Palatino Linotype",
+  "Book Antiqua";
+
+each(@families_latin_serif, {
+  .apply(@group_latin_serif; @value);
+});
+
+@families_monospace:
+  "MS Gothic",
+  "MS ゴシック",
+  "ＭＳ ゴシック",
+  "BIZ UDゴシック",
+  "BIZ UDGothic",
+  "Andale Mono",
+  "Consolas",
+  "Courier",
+  "Courier New",
+  "Liberation Mono",
+  "Lucida Console",
+  "Menlo",
+  "Monaco",
+  "Roboto Mono",
+  "Segoe UI Mono",
+  "SF Mono",
+  "SFMono-Medium",
+  "Ubuntu Mono",
+  "ui-monospace";
+
+each(@families_monospace, {
+  .apply(@group_monospace; @value);
+});
+
+// Empty-style fallback
+
+& when (@group_japanese_sans = off)
+  and (@group_latin_sans = off)
+  and (@group_japanese_serif = off)
+  and (@group_latin_serif = off)
+  and (@group_monospace = off) {
+  @media not all {
+    :root {
+      color: inherit;
+    }
+  }
+}

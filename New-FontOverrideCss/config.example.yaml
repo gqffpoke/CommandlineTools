@@ -1,6 +1,15 @@
+usercss:
+  name: Font Override
+  namespace: New-FontOverrideCss
+  version: 1.0.0
+
 groups:
   japanese-sans:
+    label: 日本語ゴシック体
     target: ud-shin-go-nt
+    alternatives:
+      - gen-interface-jp
+      - noto-sans-jp
     families:
       # MS Pゴシック
       - MS PGothic
@@ -93,6 +102,7 @@ groups:
       - X-LocaleSpecific-Light
       - X-LocaleSpecific-Extrabold
   latin-sans:
+    label: 欧文サンセリフ体
     target: inter
     families:
       - Arial
@@ -110,7 +120,10 @@ groups:
       - Trebuchet MS
       - Verdana
   japanese-serif:
+    label: 日本語明朝体
     target: ud-reimin
+    alternatives:
+      - noto-serif-jp
     families:
       - MS P明朝
       - ＭＳ Ｐ明朝
@@ -126,6 +139,7 @@ groups:
       - Source Han Serif JP
       - ui-serif
   latin-serif:
+    label: 欧文セリフ体
     target: garamond
     families:
       - Times
@@ -136,7 +150,10 @@ groups:
       - Palatino Linotype
       - Book Antiqua
   monospace:
+    label: 等幅フォント
     target: udev-gothic-nf
+    alternatives:
+      - cascadia-mono
     families:
       - MS Gothic
       - MS ゴシック
@@ -160,6 +177,7 @@ groups:
 
 fonts:
   ud-shin-go-nt:
+    label: UD新ゴNT
     normal:
       100-300: PUDShinGoNTPr6N-Light
       400: PUDShinGoNTPr6N-Regular
@@ -170,6 +188,7 @@ fonts:
       900: PUDShinGoNTPr6N-Ultra
 
   gen-interface-jp:
+    label: Gen Interface JP
     normal:
       100: GenInterfaceJP-Thin
       200: GenInterfaceJP-ExtraLight
@@ -181,6 +200,7 @@ fonts:
       800-900: GenInterfaceJP-ExtraBold
 
   noto-sans-jp:
+    label: Noto Sans JP
     normal:
       100: Noto-Sans-JP-Thin
       200: Noto-Sans-JP-Light
@@ -191,6 +211,7 @@ fonts:
       800-900: Noto-Sans-JP-Black
 
   inter:
+    label: Inter
     normal:
       100: [InterVariable-Text-Thin, Inter-Thin]
       200: [InterVariable-Text-ExtraLight, Inter-ExtraLight]
@@ -213,6 +234,7 @@ fonts:
       900: [InterVariableItalic-Text-Black-Italic, Inter-BlackItalic]
 
   ud-reimin:
+    label: UD黎ミン
     normal:
       100-300: PUDReiminPr6N-Light
       400: PUDReiminPr6N-Regular
@@ -222,6 +244,7 @@ fonts:
       900: PUDReiminPr6N-Heavy
 
   noto-serif-jp:
+    label: Noto Serif JP
     normal:
       100-200: Noto-Serif-JP-ExtraLight
       300: Noto-Serif-JP-Light
@@ -232,6 +255,7 @@ fonts:
       800-900: Noto-Serif-JP-Black
 
   garamond:
+    label: Garamond
     normal:
       400: Garamond
       700: Garamond-Bold
@@ -239,6 +263,7 @@ fonts:
       400: Garamond-Italic
 
   udev-gothic-nf:
+    label: UDEV Gothic NF
     normal:
       400: UDEVGothicNF-Regular
       700: UDEVGothicNF-Bold
@@ -247,6 +272,7 @@ fonts:
       700: UDEVGothicNF-BoldItalic
 
   cascadia-mono:
+    label: Cascadia Mono
     normal:
       400: CascadiaMonoRoman
       700: CascadiaMonoRoman-Bold

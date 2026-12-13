@@ -14,7 +14,7 @@ internal static class FontInspector
             .ThenBy(f => Preferred(f.PostScript), StringComparer.Ordinal)
             .ThenBy(f => Preferred(f.FullNames), StringComparer.Ordinal);
 
-    public static void Check(FontConfig config, IEnumerable<InstalledFont> fonts)
+    public static void Check(FontConfig config, IEnumerable<InstalledFont> fonts, bool usercss = false)
     {
         HashSet<string> names = new(StringComparer.OrdinalIgnoreCase);
         foreach (var font in fonts)
@@ -27,9 +27,9 @@ internal static class FontInspector
         }
 
         List<string> errors = [];
-        foreach (string target in config.Targets)
+        foreach (string target in config.Targets(usercss))
         {
-            foreach (var face in config.Fonts[target])
+            foreach (var face in config.Fonts[target].Faces)
             {
                 if (!face.Sources.Any(names.Contains))
                 {

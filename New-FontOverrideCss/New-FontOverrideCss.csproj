@@ -20,5 +20,7 @@
           Condition="'$(OS)' == 'Windows_NT' and '$(RuntimeIdentifier)' == 'win-x64'">
     <Exec WorkingDirectory="$(MSBuildProjectDirectory)"
           Command="&quot;$([System.IO.Path]::Combine('$(PublishDir)', '$(AssemblyName).exe'))&quot; --config config.example.yaml --output output.example.css --overwrite" />
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)"
+          Command="&quot;$([System.IO.Path]::Combine('$(PublishDir)', '$(AssemblyName).exe'))&quot; --config config.example.yaml --usercss --output output.example.user.css --overwrite" />
   </Target>
 </Project>

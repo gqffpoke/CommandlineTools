@@ -4,6 +4,7 @@ using New_FontOverrideCss.Configuration;
 using New_FontOverrideCss.Css;
 using New_FontOverrideCss.Fonts;
 using New_FontOverrideCss.Infrastructure;
+using New_FontOverrideCss.UserCss;
 
 namespace New_FontOverrideCss;
 
@@ -27,9 +28,10 @@ internal static class Program
     /// <param name="config">-c, 設定ファイル（既定はカレントディレクトリのconfig.yaml）。</param>
     /// <param name="output">-o, 出力ファイル（省略または - で標準出力）。</param>
     /// <param name="overwrite">既存の出力ファイルを上書きします。</param>
-    /// <param name="checkFonts">使用するローカルフォントの存在を確認します。</param>
+    /// <param name="checkFonts">ローカルフォントを確認します。UserCSSでは選択候補も対象です。</param>
+    /// <param name="usercss">Stylus用のUserCSS（LESS）を生成します。</param>
     public static int Generate(string config = "config.yaml", string? output = null,
-        bool overwrite = false, bool checkFonts = false)
+        bool overwrite = false, bool checkFonts = false, bool usercss = false)
     {
         if (overwrite && output is null or "-")
         {
@@ -40,12 +42,13 @@ internal static class Program
         return Execute(() =>
         {
             string input = Path.GetFullPath(config);
-            var settings = ConfigParser.Parse(File.ReadAllBytes(input));
+            var settings = ConfigParser.Parse(File.ReadAllBytes(input), usercss);
             if (checkFonts)
             {
-                FontInspector.Check(settings, DirectWriteFontCatalog.Enumerate());
+                FontInspector.Check(settings, DirectWriteFontCatalog.Enumerate(), usercss);
             }
-            CssOutput.Write(CssGenerator.Generate(settings), input, output, overwrite);
+            string css = usercss ? UserCssGenerator.Generate(settings) : CssGenerator.Generate(settings);
+            CssOutput.Write(css, input, output, overwrite);
         });
     }
 

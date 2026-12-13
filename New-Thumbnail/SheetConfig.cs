@@ -2,18 +2,24 @@ using System.Globalization;
 
 namespace New_Thumbnail;
 
-/// <summary>コンタクトシートの既定値をユーザーの設定ファイルから読み取ります。</summary>
-internal static class SheetConfig
+/// <summary>設定ファイルから読み取ったコンタクトシートの設定を表します。</summary>
+/// <param name="Columns">コマの列数です。未指定なら <see langword="null"/> です。</param>
+/// <param name="Rows">コマの行数です。未指定なら <see langword="null"/> です。</param>
+/// <param name="Margin">外周の余白をピクセルで表した値です。</param>
+/// <param name="Gap">コマ間の余白をピクセルで表した値です。</param>
+/// <param name="Width">余白込みの完成幅をピクセルで表した値です。未指定なら <see langword="null"/> です。</param>
+/// <param name="Distance">JPEG XLの画質を指定する距離です。</param>
+internal readonly record struct SheetConfig(int? Columns, int? Rows, int Margin, int Gap, int? Width, double Distance)
 {
-    /// <summary>組み込みの既定値に、ユーザーのホームフォルダーにある設定を適用します。</summary>
-    /// <returns>設定がある項目はその値を使い、残りは組み込みの既定値を使ったオプションです。</returns>
-    /// <remarks>同じ項目が複数回指定された場合は最後の値を使います。設定ファイルがなくても処理できます。</remarks>
+    /// <summary>ユーザーのホームフォルダーにある設定ファイルを読み取ります。</summary>
+    /// <returns>設定ファイルを反映した設定です。省略された列数、行数、幅は <see langword="null"/> です。</returns>
+    /// <remarks>同じ項目が複数回指定された場合は最後の値を使います。</remarks>
     /// <exception cref="ArgumentException">設定ファイルに未知の項目、値の欠落、または数値形式の誤りがあります。</exception>
     /// <exception cref="IOException">設定ファイルの読み取りに失敗しました。</exception>
     /// <exception cref="UnauthorizedAccessException">設定ファイルへのアクセスが拒否されました。</exception>
-    internal static SheetOptions Read()
+    internal static SheetConfig Read()
     {
-        var options = new SheetOptions(6, 6, 9, 8, 2000, 1);
+        var options = new SheetConfig(Columns: null, Rows: null, Margin: 9, Gap: 8, Width: null, Distance: 1);
         var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         if (profile.Length == 0)
         {
@@ -54,7 +60,7 @@ internal static class SheetConfig
         return options;
     }
 
-    private static SheetOptions Apply(SheetOptions options, string[] tokens)
+    private static SheetConfig Apply(SheetConfig options, string[] tokens)
     {
         for (var index = 0; index < tokens.Length; index++)
         {

@@ -32,17 +32,17 @@ internal static class Program
     }
 
     /// <summary>
-    ///     動画の場面を時系列順に並べたJPEG XLを作成します。~/.config/new-thumbnail/config で寸法と画質の既定値を設定できます。
+    ///     動画の場面を時系列順に並べたJPEG XLを作成します。列数、行数、完成幅はコマンドラインまたは ~/.config/new-thumbnail/config で指定してください。
     ///     バージョンは -v または --version で表示します。
     /// </summary>
     /// <param name="context">区切りの -- より後ろに指定された入力パスを受け取るコンテキストです。</param>
     /// <param name="recursive">フォルダー内のサブフォルダーも検索します。</param>
     /// <param name="overwrite">生成に成功したら既存の出力を置き換えます。</param>
-    /// <param name="columns">-c, コマの列数です。設定ファイルで省略した場合の既定は6です。</param>
-    /// <param name="rows">-r, コマの行数です。設定ファイルで省略した場合の既定は6です。</param>
+    /// <param name="columns">-c, コマの列数です。設定ファイルでも指定できる必須項目です。</param>
+    /// <param name="rows">-r, コマの行数です。設定ファイルでも指定できる必須項目です。</param>
     /// <param name="margin">-m, 外周の余白をピクセルで指定します。設定ファイルで省略した場合の既定は9です。</param>
     /// <param name="gap">-g, コマ間の余白をピクセルで指定します。設定ファイルで省略した場合の既定は8です。</param>
-    /// <param name="width">-w, 余白込みの完成幅をピクセルで指定します。設定ファイルで省略した場合の既定は2000です。</param>
+    /// <param name="width">-w, 余白込みの完成幅をピクセルで指定します。設定ファイルでも指定できる必須項目です。</param>
     /// <param name="distance">-d, JPEG XLの画質を0から15の距離で指定します。0は可逆で、設定ファイルで省略した場合の既定は1です。</param>
     /// <param name="output">-o, 出力ファイルのパスです。動画ファイル1件を直接指定した場合に使えます。</param>
     /// <param name="paths">入力動画またはフォルダーのパスです。</param>
@@ -72,14 +72,39 @@ internal static class Program
             }
 
             var token = cancellation.Token;
-            var defaults = SheetConfig.Read();
+            var config = SheetConfig.Read();
+            columns ??= config.Columns;
+            rows ??= config.Rows;
+            width ??= config.Width;
+            if (columns is null || rows is null || width is null)
+            {
+                var missing = new List<string>(3);
+                if (columns is null)
+                {
+                    missing.Add("-c/--columns");
+                }
+
+                if (rows is null)
+                {
+                    missing.Add("-r/--rows");
+                }
+
+                if (width is null)
+                {
+                    missing.Add("-w/--width");
+                }
+
+                throw new ArgumentException(
+                    $"必須オプションが不足しています。 {string.Join(", ", missing)}。コマンドラインまたは ~/.config/new-thumbnail/config で指定してください。");
+            }
+
             var options = new SheetOptions(
-                columns ?? defaults.Columns,
-                rows ?? defaults.Rows,
-                margin ?? defaults.Margin,
-                gap ?? defaults.Gap,
-                width ?? defaults.Width,
-                distance ?? defaults.Distance);
+                columns.Value,
+                rows.Value,
+                margin ?? config.Margin,
+                gap ?? config.Gap,
+                width.Value,
+                distance ?? config.Distance);
             options.Validate();
             var jobs = InputFinder.Find([.. paths, .. context.EscapedArguments,], output, overwrite, recursive, token);
 

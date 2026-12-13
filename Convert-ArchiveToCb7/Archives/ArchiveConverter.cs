@@ -18,6 +18,7 @@ namespace Convert_ArchiveToCb7.Archives;
 /// <param name="keepSource">CB7以外の元アーカイブをゴミ箱へ移さずに保持する場合は <see langword="true" /> です。</param>
 internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConverter, bool verbose, bool keepSource)
 {
+    private readonly Cb7Writer writer = new(sevenZip);
     internal Action<string> Recycle { get; init; } = RecycleBin.Send;
 
     /// <summary>アーカイブ1件を変換し、整合性と収録内容を確認したCB7を指定されたパスに確定します。</summary>
@@ -51,20 +52,7 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
             throw new IOException($"出力先に同名のフォルダーがあります。 {job.Destination}");
         }
 
-        var destinationDirectory =
-            Path.GetDirectoryName(job.Destination) ?? throw new IOException("出力先の親フォルダーを取得できません。");
-        var temp = Path.GetFullPath(Environment.GetEnvironmentVariable("TEMP") ?? Path.GetTempPath());
-        if (!Directory.Exists(temp))
-        {
-            throw new DirectoryNotFoundException($"一時フォルダーを確認してください。 {temp}");
-        }
-
-        var id = Guid.NewGuid().ToString("N");
-        var workspace = Path.Combine(temp, $"cb7-work-{id}");
-        var tree = Path.Combine(workspace, "tree");
-        var staged = Path.Combine(destinationDirectory, $".cb7-part-{id}.tmp");
-        var replacingInput = WindowsNames.Equals(job.Source, job.Destination);
-        var keepStaged = false;
+        var workspace = new ConversionWorkspace(job.Destination);
 
         // PowerShell版と同じミューテックス名で、両版からの同時更新を防ぐ。
         var key = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(job.Destination.ToUpperInvariant())));
@@ -76,137 +64,152 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
 
         try
         {
-            long sourceLength;
-            DateTime sourceTime;
-            using (var input = File.Open(job.Source, FileMode.Open, FileAccess.Read, FileShare.Read))
+            using (workspace)
             {
-                sourceLength = input.Length;
-                sourceTime = File.GetLastWriteTimeUtc(job.Source);
-                progress.ReportStage("収録内容を確認中");
-                var entries = ReadManifest(sevenZip, job.Source, job.Types, token);
-                var images = imageConverter.PlanImages(entries);
-                Directory.CreateDirectory(tree);
-                progress.ReportStage($"展開中 ({entries.Count:N0} 項目)");
-                if (verbose)
-                {
-                    Log($"作業フォルダー {workspace}");
-                }
-
-                RunTool(sevenZip, workspace, token, "x", "-sccUTF-8", "-bsp0", "-bso0", "-p-", "-y",
-                    $"-o{tree}", "--", job.Source);
-                AssertSameManifest(entries, ReadTree(tree, token), "展開結果");
-
-                var results = imageConverter.ConvertImagesAsync(tree, workspace, images, progress.ReportImages, token)
-                    .GetAwaiter().GetResult();
-                for (var i = 0; i < results.Length; i++)
-                {
-                    var result = results[i];
-                    if (images[i].Source != result.Path)
-                    {
-                        entries.Remove(images[i].Source);
-                    }
-
-                    entries[result.Path] = result.Size;
-                }
-
-                progress.ReportStage($"CB7に再圧縮中 ({entries.Count:N0} 項目)");
-                Directory.CreateDirectory(destinationDirectory);
-                RunTool(sevenZip, tree, token, "a", "-t7z", "-mx=7", "-mtm=on", "-sccUTF-8", "-bsp0",
-                    "-bso0", "--", staged, "*");
-                progress.ReportStage("CB7の整合性と収録内容を検証中");
-                RunTool(sevenZip, workspace, token, "t", "-sccUTF-8", "-bsp0", "-bso0", "--", staged);
-                AssertSameManifest(entries, ReadManifest(sevenZip, staged, ["7z",], token), "再圧縮結果");
-                token.ThrowIfCancellationRequested();
-
-                if (!replacingInput)
-                {
-                    progress.ReportStage("CB7を確定中");
-                    PublishArchive(staged, job.Destination);
-                }
+                ConvertLocked(job, workspace, progress, elapsed, token);
             }
-
-            if (!keepSource || WindowsNames.Equals(Path.GetExtension(job.Source), ".cb7"))
-            {
-                var original = new FileInfo(job.Source);
-                if (!original.Exists || original.Length != sourceLength || original.LastWriteTimeUtc != sourceTime ||
-                    original.Attributes.HasFlag(FileAttributes.ReparsePoint))
-                {
-                    var status = replacingInput ? "置換を中断しました。" : "CB7は作成されました。ゴミ箱への移動を中断しました。";
-                    throw new IOException($"元アーカイブが変わりました。{status} {job.Source}");
-                }
-
-                progress.ReportStage("元アーカイブをゴミ箱へ移動中");
-                try
-                {
-                    Recycle(job.Source);
-                }
-                catch (Exception error) when (IsOperationalError(error))
-                {
-                    var status = replacingInput ? "置換を中断しました。" : "CB7は作成されました。";
-                    throw new IOException($"元ファイルをゴミ箱へ移せませんでした。{status} {job.Destination} | {error.Message}", error);
-                }
-            }
-
-            if (replacingInput)
-            {
-                // 元CB7は元のパスのままゴミ箱へ移し、その名前が空いてから新しいCB7を確定する。
-                try
-                {
-                    File.Move(staged, job.Destination);
-                }
-                catch (Exception error) when (IsOperationalError(error))
-                {
-                    keepStaged = true;
-                    throw new IOException(
-                        $"置換先に確定できませんでした。元CB7はゴミ箱、新しいCB7は検証済みの仮ファイルにあります。 {staged} | {error.Message}",
-                        error);
-                }
-            }
-
-            const double bytesPerMegabyte = 1_000_000;
-            var resultLength = new FileInfo(job.Destination).Length;
-            var delta = resultLength - sourceLength;
-            Log($"完了 ({elapsed.Elapsed.TotalSeconds:F1} 秒) {job.Destination}");
-            Log($"圧縮ファイルサイズ {sourceLength / bytesPerMegabyte:N3} MB → {resultLength / bytesPerMegabyte:N3} MB " +
-                $"({delta / bytesPerMegabyte:+#,0.000;-#,0.000;0.000} MB、{(double)delta / sourceLength:+0.00%;-0.00%;0.00%})");
         }
         finally
         {
-            try
-            {
-                if (!keepStaged && Directory.Exists(destinationDirectory))
-                {
-                    TryCleanup(staged, () => File.Delete(staged));
-                }
+            mutex.ReleaseMutex();
+        }
+    }
 
-                TryCleanup(workspace, () => RemoveWorkspace(workspace, temp));
-            }
-            finally
+    private void ConvertLocked(ArchiveJob job, ConversionWorkspace workspace, ArchiveProgress progress,
+        Stopwatch elapsed, CancellationToken token)
+    {
+        var replacingInput = WindowsNames.Equals(job.Source, job.Destination);
+        long sourceLength;
+        DateTime sourceTime;
+        using (var input = File.Open(job.Source, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            sourceLength = input.Length;
+            sourceTime = File.GetLastWriteTimeUtc(job.Source);
+            var entries = ExtractAndConvert(job, workspace, progress, token);
+            writer.WriteAndVerify(workspace, entries, progress, token);
+
+            // 別パスの出力は元入力をロックしている間に確定する。
+            if (!replacingInput)
             {
-                mutex.ReleaseMutex();
+                progress.ReportStage("CB7を確定中");
+                ArchivePublisher.Publish(workspace.StagedArchive, job.Destination, Recycle);
+            }
+        }
+
+        if (!keepSource || WindowsNames.Equals(Path.GetExtension(job.Source), ".cb7"))
+        {
+            RetireSource(job, sourceLength, sourceTime, replacingInput, progress);
+        }
+
+        if (replacingInput)
+        {
+            ArchivePublisher.PublishAfterSourceRemoval(workspace, job.Destination);
+        }
+
+        const double bytesPerMegabyte = 1_000_000;
+        var resultLength = new FileInfo(job.Destination).Length;
+        var delta = resultLength - sourceLength;
+        Log($"完了 ({elapsed.Elapsed.TotalSeconds:F1} 秒) {job.Destination}");
+        Log($"圧縮ファイルサイズ {sourceLength / bytesPerMegabyte:N3} MB → {resultLength / bytesPerMegabyte:N3} MB " +
+            $"({delta / bytesPerMegabyte:+#,0.000;-#,0.000;0.000} MB、{(double)delta / sourceLength:+0.00%;-0.00%;0.00%})");
+    }
+
+    private Dictionary<string, long> ExtractAndConvert(ArchiveJob job, ConversionWorkspace workspace,
+        ArchiveProgress progress, CancellationToken token)
+    {
+        var tree = workspace.Tree;
+        progress.ReportStage("収録内容を確認中");
+        var entries = ReadManifest(sevenZip, job.Source, job.Types, token);
+        var images = imageConverter.Planner.Plan(entries);
+        Directory.CreateDirectory(tree);
+        progress.ReportStage($"展開中 ({entries.Count:N0} 項目)");
+        if (verbose)
+        {
+            Log($"作業フォルダー {workspace.Root}");
+        }
+
+        RunTool(sevenZip, workspace.Root, token, "x", "-sccUTF-8", "-bsp0", "-bso0", "-p-", "-y",
+            $"-o{tree}", "--", job.Source);
+        AssertSameManifest(entries, ReadTree(tree, token), "展開結果");
+
+        var results = imageConverter.ConvertImagesAsync(tree, workspace.Root, images, PlaceImage,
+            progress.ReportImages, token).GetAwaiter().GetResult();
+        for (var i = 0; i < results.Length; i++)
+        {
+            var result = results[i];
+            if (images[i].Source != result.Path)
+            {
+                entries.Remove(images[i].Source);
+            }
+
+            entries[result.Path] = result.Size;
+        }
+
+        return entries;
+
+        // ワーカーごとに展開済みの画像だけを置換し、ツリー全体のコピーを避ける。
+        void PlaceImage(ImageJob image, string? encoded)
+        {
+            if (encoded is not null)
+            {
+                ReplaceImage(Path.Combine(tree, image.Source), Path.Combine(tree, image.Destination), encoded);
             }
         }
     }
 
-    /// <summary>検証済みの仮ファイルを、入力と異なる最終パスへ移します。</summary>
-    /// <param name="staged">整合性と収録内容を検証した仮ファイルのパスです。</param>
-    /// <param name="destination">最終パスです。同名の出力があれば先にゴミ箱へ移します。</param>
-    /// <exception cref="IOException">既存の出力が再解析ポイントか、ゴミ箱への移動を確認できないか、仮ファイルを確定できません。</exception>
-    /// <exception cref="System.Runtime.InteropServices.COMException">既存の出力をゴミ箱へ移す際にWindows Shellの呼び出しが失敗しました。</exception>
-    private void PublishArchive(string staged, string destination)
+    /// <summary>変換済みの一時ファイルで、展開先にある元画像を置き換えます。</summary>
+    /// <param name="input">展開先にある元画像のパスです。</param>
+    /// <param name="output">画像変換計画で予約した出力パスです。</param>
+    /// <param name="temporaryImage">採用したJPEG XLの一時ファイルのパスです。</param>
+    /// <remarks>元画像が読み取り専用なら属性を解除します。出力先の大文字小文字だけが異なる場合も計画の表記で置き換えます。</remarks>
+    /// <exception cref="IOException">画像の移動または削除に失敗しました。</exception>
+    /// <exception cref="UnauthorizedAccessException">画像の属性変更、移動、または削除が許可されていません。</exception>
+    private static void ReplaceImage(string input, string output, string temporaryImage)
     {
-        if (File.Exists(destination))
+        var original = new FileInfo(input);
+        if (original.IsReadOnly)
         {
-            if (File.GetAttributes(destination).HasFlag(FileAttributes.ReparsePoint))
-            {
-                throw new IOException($"出力先を通常のファイルとして扱えません。 {destination}");
-            }
-
-            Log($"警告 既存の出力ファイルをゴミ箱へ移します。 {destination}");
-            Recycle(destination);
+            original.IsReadOnly = false;
         }
 
-        File.Move(staged, destination);
+        if (input == output)
+        {
+            File.Move(temporaryImage, output, overwrite: true);
+        }
+        else if (WindowsNames.Equals(input, output))
+        {
+            // 既存の大文字の .JXL も、アーカイブには .jxl として記録する。
+            File.Delete(input);
+            File.Move(temporaryImage, output);
+        }
+        else
+        {
+            File.Move(temporaryImage, output);
+            File.Delete(input);
+        }
+    }
+
+    private void RetireSource(ArchiveJob job, long sourceLength, DateTime sourceTime, bool replacingInput,
+        ArchiveProgress progress)
+    {
+        var original = new FileInfo(job.Source);
+        if (!original.Exists || original.Length != sourceLength || original.LastWriteTimeUtc != sourceTime ||
+            original.Attributes.HasFlag(FileAttributes.ReparsePoint))
+        {
+            var status = replacingInput ? "置換を中断しました。" : "CB7は作成されました。ゴミ箱への移動を中断しました。";
+            throw new IOException($"元アーカイブが変わりました。{status} {job.Source}");
+        }
+
+        progress.ReportStage("元アーカイブをゴミ箱へ移動中");
+        try
+        {
+            Recycle(job.Source);
+        }
+        catch (Exception error) when (IsOperationalError(error))
+        {
+            var status = replacingInput ? "置換を中断しました。" : "CB7は作成されました。";
+            throw new IOException($"元ファイルをゴミ箱へ移せませんでした。{status} {job.Destination} | {error.Message}", error);
+        }
     }
 
     /// <summary>別の処理による解放を待たずに、出力先のミューテックスの所有権を取得します。</summary>
@@ -222,39 +225,6 @@ internal sealed class ArchiveConverter(string sevenZip, ImageConverter imageConv
         catch (AbandonedMutexException)
         {
             return true;
-        }
-    }
-
-    /// <summary>一時フォルダー直下に作成した作業フォルダーを再帰的に削除します。</summary>
-    /// <param name="workspace">この変換で作成した作業フォルダーのパスです。</param>
-    /// <param name="temp">作業フォルダーの親であることを確認するための一時フォルダーのパスです。</param>
-    /// <remarks>作業フォルダーが存在しないか安全に特定できない場合は処理を終えます。読み取り専用ファイルが原因で削除を拒否された場合は、属性を解除して再試行します。</remarks>
-    /// <exception cref="IOException">作業フォルダーの内容を列挙できないか、削除に失敗しました。</exception>
-    /// <exception cref="UnauthorizedAccessException">属性の変更または作業フォルダーの削除が許可されていません。</exception>
-    private static void RemoveWorkspace(string workspace, string temp)
-    {
-        var root = new DirectoryInfo(workspace);
-        if (!root.Exists || root.Attributes.HasFlag(FileAttributes.ReparsePoint) ||
-            !WindowsNames.Equals(root.Parent?.FullName, Path.TrimEndingDirectorySeparator(temp)))
-        {
-            return;
-        }
-
-        try
-        {
-            root.Delete(true);
-        }
-        catch (UnauthorizedAccessException)
-        {
-            foreach (var file in root.EnumerateFiles("*", RecursiveFiles))
-            {
-                if (file.IsReadOnly)
-                {
-                    file.IsReadOnly = false;
-                }
-            }
-
-            root.Delete(true);
         }
     }
 }

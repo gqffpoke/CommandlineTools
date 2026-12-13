@@ -23,6 +23,11 @@ internal sealed class Sandbox : IDisposable
     internal static void RequireTools()
     {
         Skip.Unless(File.Exists(SevenZip), "7-Zip が必要です。");
+        RequireEncoder();
+    }
+
+    internal static void RequireEncoder()
+    {
         Skip.Unless((Environment.GetEnvironmentVariable("PATH") ?? "").Split(';')
             .Any(dir => File.Exists(Path.Combine(dir.Trim().Trim('"'), "cjxl.exe"))), "cjxl が必要です。");
     }

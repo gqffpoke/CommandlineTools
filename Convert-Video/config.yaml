@@ -1,0 +1,51 @@
+# Select a named profile when no explicit options are given.
+defaultProfile: av1
+output:
+  filename: "{name}.{profile}.{ext}"
+
+video:
+  av1:
+    codec: libsvtav1
+    args:
+      preset: 5
+      crf: 32
+      g: 240
+      pix_fmt: yuv420p10le
+      svtav1-params: "tune=0:film-grain=8"
+  av1-hq:
+    extends: av1
+    args: {crf: 26}
+  av1-fast:
+    extends: av1
+    args: {preset: 8, crf: 35}
+  av1-no-grain:
+    extends: av1
+    args:
+      svtav1-params: null
+  hevc:
+    codec: libx265
+    args: {preset: slow, crf: 24, pix_fmt: yuv420p10le}
+audio:
+  opus:
+    codec: libopus
+    args:
+      "b:a": 128k
+  opus-hq:
+    extends: opus
+    args:
+      "b:a": 192k
+  aac:
+    codec: aac
+    args:
+      "b:a": 192k
+
+# Omitted streams use copy. The default container is mkv.
+profiles:
+  av1: {video: av1}
+  av1-hq: {video: av1-hq}
+  av1-fast: {video: av1-fast}
+  av1-opus: {video: av1, audio: opus}
+  av1-opus-hq: {extends: av1-opus, video: av1-hq, audio: opus-hq}
+  hevc: {video: hevc}
+  hevc-aac: {video: hevc, audio: aac, container: mp4}
+  remux: {video: copy, audio: copy, container: mkv}

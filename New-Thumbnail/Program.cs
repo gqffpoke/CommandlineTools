@@ -23,15 +23,17 @@ internal static class Program
             return;
         }
 
-        if (args is [var option] && string.Equals(option, "-v", StringComparison.OrdinalIgnoreCase))
+        if (args is [var option,] && string.Equals(option, "-v", StringComparison.OrdinalIgnoreCase))
+        {
             args[0] = "--version";
+        }
 
         ConsoleApp.Run(args, Run);
     }
 
     /// <summary>
-    /// 動画の場面を時系列順に並べたJPEG XLを作成します。~/.config/new-thumbnail/config で寸法と画質の既定値を設定できます。
-    /// バージョンは -v または --version で表示します。
+    ///     動画の場面を時系列順に並べたJPEG XLを作成します。~/.config/new-thumbnail/config で寸法と画質の既定値を設定できます。
+    ///     バージョンは -v または --version で表示します。
     /// </summary>
     /// <param name="context">区切りの -- より後ろに指定された入力パスを受け取るコンテキストです。</param>
     /// <param name="recursive">フォルダー内のサブフォルダーも検索します。</param>
@@ -65,7 +67,9 @@ internal static class Program
         try
         {
             if (!OperatingSystem.IsWindows())
+            {
                 throw new IOException("このコマンドはWindows用です。");
+            }
 
             var token = cancellation.Token;
             var defaults = SheetConfig.Read();
@@ -77,7 +81,7 @@ internal static class Program
                 width ?? defaults.Width,
                 distance ?? defaults.Distance);
             options.Validate();
-            var jobs = InputFinder.Find([.. paths, .. context.EscapedArguments], output, overwrite, recursive, token);
+            var jobs = InputFinder.Find([.. paths, .. context.EscapedArguments,], output, overwrite, recursive, token);
 
             var completed = 0;
             var skipped = 0;
@@ -136,7 +140,10 @@ internal static class Program
 
             token.ThrowIfCancellationRequested();
             if (jobs.Count == 0)
+            {
                 Log("対象の動画は見つかりませんでした。");
+            }
+
             Log($"完了 {completed:N0} 件、スキップ {skipped:N0} 件、失敗 {failed:N0} 件");
             return failed == 0 ? 0 : 1;
         }

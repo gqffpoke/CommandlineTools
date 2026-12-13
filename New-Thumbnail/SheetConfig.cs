@@ -13,10 +13,12 @@ internal static class SheetConfig
     /// <exception cref="UnauthorizedAccessException">設定ファイルへのアクセスが拒否されました。</exception>
     internal static SheetOptions Read()
     {
-        var options = new SheetOptions(Columns: 6, Rows: 6, Margin: 9, Gap: 8, Width: 2000, Distance: 1);
+        var options = new SheetOptions(6, 6, 9, 8, 2000, 1);
         var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         if (profile.Length == 0)
+        {
             return options;
+        }
 
         var path = Path.Combine(profile, ".config", "new-thumbnail", "config");
         StreamReader reader;
@@ -48,6 +50,7 @@ internal static class SheetConfig
                 }
             }
         }
+
         return options;
     }
 
@@ -73,19 +76,22 @@ internal static class SheetConfig
             }
 
             if (value.Length >= 2 && value[0] == value[^1] && value[0] is '"' or '\'')
+            {
                 value = value[1..^1];
+            }
 
             options = option.ToLowerInvariant() switch
             {
-                "-c" or "--columns" => options with { Columns = ParseInteger(option, value) },
-                "-r" or "--rows" => options with { Rows = ParseInteger(option, value) },
-                "-m" or "--margin" => options with { Margin = ParseInteger(option, value) },
-                "-g" or "--gap" => options with { Gap = ParseInteger(option, value) },
-                "-w" or "--width" => options with { Width = ParseInteger(option, value) },
-                "-d" or "--distance" => options with { Distance = ParseDistance(option, value) },
+                "-c" or "--columns" => options with { Columns = ParseInteger(option, value), },
+                "-r" or "--rows" => options with { Rows = ParseInteger(option, value), },
+                "-m" or "--margin" => options with { Margin = ParseInteger(option, value), },
+                "-g" or "--gap" => options with { Gap = ParseInteger(option, value), },
+                "-w" or "--width" => options with { Width = ParseInteger(option, value), },
+                "-d" or "--distance" => options with { Distance = ParseDistance(option, value), },
                 _ => throw new FormatException($"設定ファイルで使えない項目です。 {option}"),
             };
         }
+
         return options;
     }
 

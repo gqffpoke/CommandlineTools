@@ -18,8 +18,11 @@ internal static class ProcessRunner
         {
             var candidate = Path.Combine(folder.Trim('"'), name);
             if (File.Exists(candidate))
+            {
                 return Path.GetFullPath(candidate);
+            }
         }
+
         throw new FileNotFoundException($"PATHに{name}が見つかりません。");
     }
 
@@ -33,7 +36,8 @@ internal static class ProcessRunner
     /// <exception cref="IOException">ツールがエラーで終了したか、ツールとの入出力に失敗しました。</exception>
     /// <exception cref="System.ComponentModel.Win32Exception">ツールの起動または停止に失敗しました。</exception>
     /// <exception cref="OperationCanceledException">外部ツールの実行が中断されました。</exception>
-    internal static string Run(string executable, string directory, IReadOnlyList<string> arguments, CancellationToken token) =>
+    internal static string Run(string executable, string directory, IReadOnlyList<string> arguments,
+        CancellationToken token) =>
         RunAsync(executable, directory, arguments, token).GetAwaiter().GetResult();
 
     private static async Task<string> RunAsync(
@@ -51,10 +55,12 @@ internal static class ProcessRunner
             StandardErrorEncoding = Encoding.UTF8,
         };
         foreach (var argument in arguments)
+        {
             start.ArgumentList.Add(argument);
+        }
 
         token.ThrowIfCancellationRequested();
-        using var process = new Process { StartInfo = start };
+        using var process = new Process { StartInfo = start, };
         process.Start();
         process.StandardInput.Close();
         var stdout = process.StandardOutput.ReadToEndAsync();
@@ -68,12 +74,15 @@ internal static class ProcessRunner
             try
             {
                 if (!process.HasExited)
-                    process.Kill(entireProcessTree: true);
+                {
+                    process.Kill(true);
+                }
             }
             catch (InvalidOperationException) when (process.HasExited)
             {
                 // 停止要求の前に終了していました。
             }
+
             await process.WaitForExitAsync().ConfigureAwait(false);
             await Task.WhenAll(stdout, stderr).ConfigureAwait(false);
             throw;
@@ -87,6 +96,7 @@ internal static class ProcessRunner
             var details = string.IsNullOrWhiteSpace(errors) ? output.Trim() : errors.Trim();
             throw new IOException($"{Path.GetFileName(executable)} が終了コード {process.ExitCode} を返しました。 {details}");
         }
+
         return output;
     }
 }

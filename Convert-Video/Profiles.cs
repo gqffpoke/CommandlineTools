@@ -117,22 +117,22 @@ internal static partial class Program
 
         var result = new JsonObject();
         foreach (var item in chain)
-        foreach (var (key, value) in item)
-            if (key == "args" && value is JsonObject map)
-            {
-                var merged = result[key] as JsonObject;
-                if (merged == null)
-                    result[key] = merged = new JsonObject();
-                foreach (var (k, v) in map)
-                    if (v == null)
-                        merged.Remove(k);
-                    else
-                        merged[k] = v.DeepClone();
-            }
-            else
-            {
-                result[key] = value?.DeepClone();
-            }
+            foreach (var (key, value) in item)
+                if (key == "args" && value is JsonObject map)
+                {
+                    var merged = result[key] as JsonObject;
+                    if (merged == null)
+                        result[key] = merged = new JsonObject();
+                    foreach (var (k, v) in map)
+                        if (v == null)
+                            merged.Remove(k);
+                        else
+                            merged[k] = v.DeepClone();
+                }
+                else
+                {
+                    result[key] = value?.DeepClone();
+                }
 
         return result;
     }

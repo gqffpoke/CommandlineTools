@@ -22,13 +22,24 @@ internal readonly record struct SheetOptions(int Columns, int Rows, int Margin, 
     internal void Validate()
     {
         if (Columns < 1 || Rows < 1 || (long)Columns * Rows > 64)
+        {
             throw new ArgumentException("--columnsと--rowsは1以上とし、コマ数は64以下にしてください。");
+        }
+
         if (Margin < 0 || Gap < 0)
+        {
             throw new ArgumentException("--marginと--gapは0以上にしてください。");
+        }
+
         if (Width > 8192 || FrameWidthTotal < 3L * Columns)
+        {
             throw new ArgumentException("--widthは8192以下とし、余白と間隔を引いた後も各列に3ピクセル以上を確保してください。");
+        }
+
         if (!double.IsFinite(Distance) || Distance is < 0 or > 15)
+        {
             throw new ArgumentException("--distanceには0から15までの数値を指定してください。");
+        }
     }
 }
 
@@ -43,9 +54,9 @@ internal static class ContactSheet
     /// <param name="job">元動画と確定先です。</param>
     /// <param name="video">元動画の表示区間、ストリームと表示比です。</param>
     /// <param name="options">事前に検証したレイアウトと画質のオプションです。</param>
-    /// <param name="overwrite">既存の出力を置き換える場合は <see langword="true"/> です。</param>
+    /// <param name="overwrite">既存の出力を置き換える場合は <see langword="true" /> です。</param>
     /// <param name="token">処理を中断するトークンです。</param>
-    /// <returns>出力を確定した場合は <see langword="true"/>、既存出力を残した場合は <see langword="false"/> です。</returns>
+    /// <returns>出力を確定した場合は <see langword="true" />、既存出力を残した場合は <see langword="false" /> です。</returns>
     /// <remarks>一時出力は確定先と同じボリュームに置き、失敗や中断時も作業フォルダーを片付けます。</remarks>
     /// <exception cref="ArgumentException">明示出力がディレクトリ、または元動画と同一のファイルです。</exception>
     /// <exception cref="InvalidDataException">表示比と設定から求まる完成寸法が上限を超えます。</exception>
@@ -70,11 +81,15 @@ internal static class ContactSheet
             ProcessRunner.Run(ffmpeg, Path.GetDirectoryName(job.Source)!, arguments, token);
             var image = new FileInfo(staged);
             if (!image.Exists || image.Length == 0)
+            {
                 throw new IOException("生成したJPEG XLが空か、見つかりません。");
+            }
 
             token.ThrowIfCancellationRequested();
             if (InputFinder.OutputExists(job, overwrite) && !overwrite)
+            {
                 return false;
+            }
 
             token.ThrowIfCancellationRequested();
             try
@@ -85,16 +100,20 @@ internal static class ContactSheet
             {
                 // 存在確認から確定までの間に別プロセスがファイルを作成した場合もスキップする。
                 if (InputFinder.OutputExists(job, overwrite))
+                {
                     return false;
+                }
+
                 throw;
             }
+
             return true;
         }
         finally
         {
             try
             {
-                Directory.Delete(workspace, recursive: true);
+                Directory.Delete(workspace, true);
             }
             catch (Exception error) when (IsOperationalError(error))
             {
@@ -106,10 +125,13 @@ internal static class ContactSheet
     private static string BuildFilters(VideoInfo video, SheetOptions options)
     {
         var averageContentWidth = (double)options.FrameWidthTotal / options.Columns - 2;
-        var contentHeight = Math.Max(1, Math.Round(averageContentWidth / video.AspectRatio, MidpointRounding.AwayFromZero));
+        var contentHeight = Math.Max(1,
+            Math.Round(averageContentWidth / video.AspectRatio, MidpointRounding.AwayFromZero));
         var height = (contentHeight + 2) * options.Rows + 2L * options.Margin + (options.Rows - 1L) * options.Gap;
         if (height > 8192 || height * options.Width > 32 * 1024 * 1024)
+        {
             throw new InvalidDataException("完成画像の高さが8192ピクセル、または総画素数が32 Miピクセルを超えます。");
+        }
 
         var outputHeight = (int)height;
         var frameHeight = (int)contentHeight + 2;
@@ -138,9 +160,14 @@ internal static class ContactSheet
         }
 
         if (count > 1)
-            graph.Append(CultureInfo.InvariantCulture, $"{labels}xstack=inputs={count}:layout={string.Join('|', positions)}:fill=white[grid];");
+        {
+            graph.Append(CultureInfo.InvariantCulture,
+                $"{labels}xstack=inputs={count}:layout={string.Join('|', positions)}:fill=white[grid];");
+        }
+
         graph.Append(count > 1 ? "[grid]" : "[t0]");
-        graph.Append(CultureInfo.InvariantCulture, $"pad={options.Width}:{outputHeight}:{options.Margin}:{options.Margin}:white[out]");
+        graph.Append(CultureInfo.InvariantCulture,
+            $"pad={options.Width}:{outputHeight}:{options.Margin}:{options.Margin}:white[out]");
         return graph.ToString();
     }
 
@@ -162,6 +189,7 @@ internal static class ContactSheet
                 "-threads:v", "1", "-an", "-sn", "-dn", "-i", relativeSource,
             ]);
         }
+
         // FFmpegが引数をfloatへ変換しても、ごく小さい正の値を可逆の0と区別する。
         var distance = options.Distance is > 0 and < 0.01 ? 0.01 : options.Distance;
         arguments.AddRange(

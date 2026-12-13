@@ -3,6 +3,8 @@
   <Project Path="Convert-ToCb7/Convert-ToCb7.csproj" />
   <Project Path="Convert-Video.Tests/Convert-Video.Tests.csproj" />
   <Project Path="Convert-Video/Convert-Video.csproj" />
+  <Project Path="New-FontOverrideCss.Tests/New-FontOverrideCss.Tests.csproj" />
+  <Project Path="New-FontOverrideCss/New-FontOverrideCss.csproj" />
   <Project Path="New-Thumbnail.Tests/New-Thumbnail.Tests.csproj" />
   <Project Path="New-Thumbnail/New-Thumbnail.csproj" />
 </Solution>

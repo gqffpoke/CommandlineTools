@@ -1,0 +1,6859 @@
+@font-face {
+  font-family: "MS PGothic";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS PGothic";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS PGothic";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS PGothic";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS PGothic";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS PGothic";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS PGothic";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Pゴシック";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Pゴシック";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Pゴシック";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Pゴシック";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Pゴシック";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Pゴシック";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Pゴシック";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ Ｐゴシック";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ Ｐゴシック";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ Ｐゴシック";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ Ｐゴシック";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ Ｐゴシック";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ Ｐゴシック";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ Ｐゴシック";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UI Gothic";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UI Gothic";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UI Gothic";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UI Gothic";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UI Gothic";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UI Gothic";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UI Gothic";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UIゴシック";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UIゴシック";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UIゴシック";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UIゴシック";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UIゴシック";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UIゴシック";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS UIゴシック";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo UI";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo UI";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo UI";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo UI";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo UI";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo UI";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Meiryo UI";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ UI";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ UI";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ UI";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ UI";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ UI";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ UI";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "メイリオ UI";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Regular";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Regular";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Regular";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Regular";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Regular";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Regular";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Regular";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Original Yu Gothic";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Original Yu Gothic";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Original Yu Gothic";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Original Yu Gothic";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Original Yu Gothic";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Original Yu Gothic";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Original Yu Gothic";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "CustomYuGothicM";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "CustomYuGothicM";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "CustomYuGothicM";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "CustomYuGothicM";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "CustomYuGothicM";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "CustomYuGothicM";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "CustomYuGothicM";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MyYuGothicM";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MyYuGothicM";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MyYuGothicM";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MyYuGothicM";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MyYuGothicM";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MyYuGothicM";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MyYuGothicM";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Light";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Light";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Light";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Light";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Light";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Light";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Light";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Light";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Light";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Light";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Light";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Light";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Light";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Light";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Light";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Light";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Light";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Light";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Light";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Light";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Light";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Light";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Light";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Light";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Light";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Light";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Light";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Light";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Light";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Light";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Light";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Light";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Light";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Light";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Light";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Light";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Light";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Light";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Light";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Light";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Light";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Light";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic M";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic M";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic M";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic M";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic M";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic M";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic M";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-M";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-M";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-M";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-M";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-M";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-M";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-M";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu GothicM";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu GothicM";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu GothicM";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu GothicM";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu GothicM";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu GothicM";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu GothicM";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Medium";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Medium";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Medium";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Medium";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Medium";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Medium";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Medium";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Medium";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Medium";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Medium";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Medium";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Medium";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Medium";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Medium";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic M";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic M";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic M";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic M";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic M";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic M";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic M";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-M";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-M";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-M";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-M";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-M";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-M";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-M";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicM";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicM";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicM";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicM";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicM";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicM";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicM";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Medium";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Medium";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Medium";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Medium";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Medium";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Medium";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Medium";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Medium";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Medium";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Medium";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Medium";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Medium";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Medium";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Medium";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック M";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック M";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック M";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック M";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック M";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック M";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック M";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-M";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-M";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-M";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-M";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-M";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-M";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-M";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシックM";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシックM";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシックM";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシックM";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシックM";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシックM";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシックM";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Medium";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Medium";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Medium";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Medium";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Medium";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Medium";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Medium";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Medium";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Medium";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Medium";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Medium";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Medium";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Medium";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Medium";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Bold";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Bold";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Bold";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Bold";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Bold";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Bold";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic Bold";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Bold";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Bold";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Bold";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Bold";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Bold";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Bold";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic-Bold";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Bold";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Bold";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Bold";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Bold";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Bold";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Bold";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic Bold";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Bold";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Bold";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Bold";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Bold";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Bold";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Bold";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic-Bold";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Bold";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Bold";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Bold";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Bold";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Bold";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Bold";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック Bold";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Bold";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Bold";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Bold";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Bold";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Bold";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Bold";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック-Bold";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック UI";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック UI";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック UI";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック UI";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック UI";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック UI";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游ゴシック UI";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic UI";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic UI";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic UI";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic UI";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic UI";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic UI";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Gothic UI";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic UI";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic UI";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic UI";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic UI";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic UI";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic UI";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothic UI";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicUI";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicUI";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicUI";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicUI";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicUI";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicUI";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuGothicUI";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPゴシック";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPゴシック";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPゴシック";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPゴシック";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPゴシック";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPゴシック";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPゴシック";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPGothic";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPGothic";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPGothic";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPGothic";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPGothic";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPGothic";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDPGothic";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-R";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-R";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-R";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-R";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-R";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-R";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-R";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-B";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-B";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-B";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-B";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-B";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-B";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UD Digi Kyokasho NP-B";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Osaka";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Osaka";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Osaka";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Osaka";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Osaka";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Osaka";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Osaka";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Han Sans JP";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Han Sans JP";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Han Sans JP";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Han Sans JP";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Han Sans JP";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Han Sans JP";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Han Sans JP";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei UI";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei UI";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei UI";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei UI";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei UI";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei UI";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei UI";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑 UI";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑 UI";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑 UI";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑 UI";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑 UI";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑 UI";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微软雅黑 UI";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei UI";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei UI";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei UI";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei UI";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei UI";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei UI";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Microsoft JhengHei UI";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MicrosoftJhengHeiRegular";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MicrosoftJhengHeiRegular";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MicrosoftJhengHeiRegular";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MicrosoftJhengHeiRegular";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MicrosoftJhengHeiRegular";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MicrosoftJhengHeiRegular";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MicrosoftJhengHeiRegular";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體 UI";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體 UI";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體 UI";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體 UI";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體 UI";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體 UI";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "微軟正黑體 UI";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang SC";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang SC";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang SC";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang SC";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang SC";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang SC";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang SC";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang TC";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang TC";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang TC";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang TC";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang TC";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang TC";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang TC";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang HK";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang HK";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang HK";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang HK";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang HK";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang HK";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PingFang HK";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "苹方-简";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "苹方-简";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "苹方-简";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "苹方-简";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "苹方-简";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "苹方-简";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "苹方-简";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-繁";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-繁";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-繁";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-繁";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-繁";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-繁";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-繁";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-港";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-港";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-港";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-港";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-港";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-港";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "蘋方-港";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Hiragino Sans GB";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Hiragino Sans GB";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Hiragino Sans GB";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Hiragino Sans GB";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Hiragino Sans GB";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Hiragino Sans GB";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Hiragino Sans GB";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "冬青黑体简体中文";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "冬青黑体简体中文";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "冬青黑体简体中文";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "冬青黑体简体中文";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "冬青黑体简体中文";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "冬青黑体简体中文";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "冬青黑体简体中文";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SimHei";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SimHei";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SimHei";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SimHei";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SimHei";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SimHei";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SimHei";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "黑体";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "黑体";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "黑体";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "黑体";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "黑体";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "黑体";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "黑体";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "system-ui";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "system-ui";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "system-ui";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "system-ui";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "system-ui";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "system-ui";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "system-ui";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "-apple-system";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "-apple-system";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "-apple-system";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "-apple-system";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "-apple-system";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "-apple-system";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "-apple-system";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BlinkMacSystemFont";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BlinkMacSystemFont";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BlinkMacSystemFont";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BlinkMacSystemFont";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BlinkMacSystemFont";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BlinkMacSystemFont";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BlinkMacSystemFont";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-sans-serif";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-sans-serif";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-sans-serif";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-sans-serif";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-sans-serif";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-sans-serif";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-sans-serif";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Light";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Light";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Light";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Light";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Light";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Light";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Light";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Extrabold";
+  src: local("PUDShinGoNTPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Extrabold";
+  src: local("PUDShinGoNTPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Extrabold";
+  src: local("PUDShinGoNTPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Extrabold";
+  src: local("PUDShinGoNTPr6N-DeBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Extrabold";
+  src: local("PUDShinGoNTPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Extrabold";
+  src: local("PUDShinGoNTPr6N-Heavy");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "X-LocaleSpecific-Extrabold";
+  src: local("PUDShinGoNTPr6N-Ultra");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Arial";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Grande";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Sans Unicode";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Segoe UI";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Tahoma";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Text";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "TitilliumText22LRegular";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Trebuchet MS";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariable-Text-Thin"), local("Inter-Thin");
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariable-Text-ExtraLight"), local("Inter-ExtraLight");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariable-Text-Light"), local("Inter-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariable-Text"), local("Inter-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariable-Text-Medium"), local("Inter-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariable-Text-SemiBold"), local("Inter-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariable-Text-Bold"), local("Inter-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariable-Text-ExtraBold"), local("Inter-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariable-Text-Black"), local("Inter-Black");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariableItalic-Text-Thin-Italic"), local("Inter-ThinItalic");
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariableItalic-Text-ExtraLight-Italic"), local("Inter-ExtraLightItalic");
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariableItalic-Text-Light-Italic"), local("Inter-LightItalic");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariableItalic-Text-Italic"), local("Inter-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariableItalic-Text-Medium-Italic"), local("Inter-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariableItalic-Text-SemiBold-Italic"), local("Inter-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariableItalic-Text-Bold-Italic"), local("Inter-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariableItalic-Text-ExtraBold-Italic"), local("Inter-ExtraBoldItalic");
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: local("InterVariableItalic-Text-Black-Italic"), local("Inter-BlackItalic");
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "MS P明朝";
+  src: local("PUDReiminPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS P明朝";
+  src: local("PUDReiminPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS P明朝";
+  src: local("PUDReiminPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS P明朝";
+  src: local("PUDReiminPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS P明朝";
+  src: local("PUDReiminPr6N-ExBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS P明朝";
+  src: local("PUDReiminPr6N-Heavy");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ Ｐ明朝";
+  src: local("PUDReiminPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ Ｐ明朝";
+  src: local("PUDReiminPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ Ｐ明朝";
+  src: local("PUDReiminPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ Ｐ明朝";
+  src: local("PUDReiminPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ Ｐ明朝";
+  src: local("PUDReiminPr6N-ExBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ Ｐ明朝";
+  src: local("PUDReiminPr6N-Heavy");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS PMincho";
+  src: local("PUDReiminPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS PMincho";
+  src: local("PUDReiminPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS PMincho";
+  src: local("PUDReiminPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS PMincho";
+  src: local("PUDReiminPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS PMincho";
+  src: local("PUDReiminPr6N-ExBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS PMincho";
+  src: local("PUDReiminPr6N-Heavy");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS 明朝";
+  src: local("PUDReiminPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS 明朝";
+  src: local("PUDReiminPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS 明朝";
+  src: local("PUDReiminPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS 明朝";
+  src: local("PUDReiminPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS 明朝";
+  src: local("PUDReiminPr6N-ExBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS 明朝";
+  src: local("PUDReiminPr6N-Heavy");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ 明朝";
+  src: local("PUDReiminPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ 明朝";
+  src: local("PUDReiminPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ 明朝";
+  src: local("PUDReiminPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ 明朝";
+  src: local("PUDReiminPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ 明朝";
+  src: local("PUDReiminPr6N-ExBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ 明朝";
+  src: local("PUDReiminPr6N-Heavy");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Mincho";
+  src: local("PUDReiminPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Mincho";
+  src: local("PUDReiminPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Mincho";
+  src: local("PUDReiminPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Mincho";
+  src: local("PUDReiminPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Mincho";
+  src: local("PUDReiminPr6N-ExBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Mincho";
+  src: local("PUDReiminPr6N-Heavy");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HGS明朝E";
+  src: local("PUDReiminPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HGS明朝E";
+  src: local("PUDReiminPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HGS明朝E";
+  src: local("PUDReiminPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HGS明朝E";
+  src: local("PUDReiminPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HGS明朝E";
+  src: local("PUDReiminPr6N-ExBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HGS明朝E";
+  src: local("PUDReiminPr6N-Heavy");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HGSMinchoE";
+  src: local("PUDReiminPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HGSMinchoE";
+  src: local("PUDReiminPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HGSMinchoE";
+  src: local("PUDReiminPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HGSMinchoE";
+  src: local("PUDReiminPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HGSMinchoE";
+  src: local("PUDReiminPr6N-ExBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HGSMinchoE";
+  src: local("PUDReiminPr6N-Heavy");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Mincho";
+  src: local("PUDReiminPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Mincho";
+  src: local("PUDReiminPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Mincho";
+  src: local("PUDReiminPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Mincho";
+  src: local("PUDReiminPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Mincho";
+  src: local("PUDReiminPr6N-ExBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Yu Mincho";
+  src: local("PUDReiminPr6N-Heavy");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuMincho";
+  src: local("PUDReiminPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuMincho";
+  src: local("PUDReiminPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuMincho";
+  src: local("PUDReiminPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuMincho";
+  src: local("PUDReiminPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuMincho";
+  src: local("PUDReiminPr6N-ExBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "YuMincho";
+  src: local("PUDReiminPr6N-Heavy");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游明朝";
+  src: local("PUDReiminPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游明朝";
+  src: local("PUDReiminPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游明朝";
+  src: local("PUDReiminPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游明朝";
+  src: local("PUDReiminPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游明朝";
+  src: local("PUDReiminPr6N-ExBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "游明朝";
+  src: local("PUDReiminPr6N-Heavy");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Han Serif JP";
+  src: local("PUDReiminPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Han Serif JP";
+  src: local("PUDReiminPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Han Serif JP";
+  src: local("PUDReiminPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Han Serif JP";
+  src: local("PUDReiminPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Han Serif JP";
+  src: local("PUDReiminPr6N-ExBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Han Serif JP";
+  src: local("PUDReiminPr6N-Heavy");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-serif";
+  src: local("PUDReiminPr6N-Light");
+  font-weight: 100 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-serif";
+  src: local("PUDReiminPr6N-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-serif";
+  src: local("PUDReiminPr6N-Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-serif";
+  src: local("PUDReiminPr6N-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-serif";
+  src: local("PUDReiminPr6N-ExBold");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-serif";
+  src: local("PUDReiminPr6N-Heavy");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Times";
+  src: local("Garamond");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Times";
+  src: local("Garamond-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Times";
+  src: local("Garamond-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Times New Roman";
+  src: local("Garamond");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Times New Roman";
+  src: local("Garamond-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Times New Roman";
+  src: local("Garamond-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Georgia";
+  src: local("Garamond");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Georgia";
+  src: local("Garamond-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Georgia";
+  src: local("Garamond-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Cambria";
+  src: local("Garamond");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Cambria";
+  src: local("Garamond-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Cambria";
+  src: local("Garamond-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Palatino";
+  src: local("Garamond");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Palatino";
+  src: local("Garamond-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Palatino";
+  src: local("Garamond-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Palatino Linotype";
+  src: local("Garamond");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Palatino Linotype";
+  src: local("Garamond-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Palatino Linotype";
+  src: local("Garamond-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Book Antiqua";
+  src: local("Garamond");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Book Antiqua";
+  src: local("Garamond-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Book Antiqua";
+  src: local("Garamond-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "MS Gothic";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Gothic";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS Gothic";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "MS Gothic";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "MS ゴシック";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS ゴシック";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MS ゴシック";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "MS ゴシック";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "ＭＳ ゴシック";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ ゴシック";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ＭＳ ゴシック";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "ＭＳ ゴシック";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "BIZ UDゴシック";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDゴシック";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDゴシック";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "BIZ UDゴシック";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "BIZ UDGothic";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDGothic";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "BIZ UDGothic";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "BIZ UDGothic";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Andale Mono";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Andale Mono";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Andale Mono";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Andale Mono";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Consolas";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Consolas";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Consolas";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Consolas";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Courier";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Courier";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Courier";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Courier";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Courier New";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Courier New";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Courier New";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Courier New";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Liberation Mono";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Liberation Mono";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Liberation Mono";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Liberation Mono";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Console";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Console";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lucida Console";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Lucida Console";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Menlo";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Menlo";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Menlo";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Menlo";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Monaco";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Monaco";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Monaco";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Monaco";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Roboto Mono";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto Mono";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto Mono";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Roboto Mono";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Segoe UI Mono";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Segoe UI Mono";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Segoe UI Mono";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Segoe UI Mono";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "SF Mono";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SF Mono";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SF Mono";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "SF Mono";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "SFMono-Medium";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SFMono-Medium";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SFMono-Medium";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "SFMono-Medium";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Ubuntu Mono";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Ubuntu Mono";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Ubuntu Mono";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Ubuntu Mono";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "ui-monospace";
+  src: local("UDEVGothicNF-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-monospace";
+  src: local("UDEVGothicNF-Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ui-monospace";
+  src: local("UDEVGothicNF-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "ui-monospace";
+  src: local("UDEVGothicNF-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+}

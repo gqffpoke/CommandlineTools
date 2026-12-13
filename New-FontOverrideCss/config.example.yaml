@@ -1,0 +1,252 @@
+groups:
+  japanese-sans:
+    target: ud-shin-go-nt
+    families:
+      # MS Pゴシック
+      - MS PGothic
+      - MS Pゴシック
+      - ＭＳ Ｐゴシック
+      - MS UI Gothic
+      - MS UIゴシック
+      # メイリオ
+      - Meiryo
+      - メイリオ
+      - Meiryo UI
+      - メイリオ UI
+      # 游ゴシック
+      - Yu Gothic
+      - YuGothic
+      - YuGothic-Regular
+      - 游ゴシック
+      - Original Yu Gothic
+      - CustomYuGothicM
+      - MyYuGothicM
+      # 游ゴシック Light
+      - Yu Gothic Light
+      - Yu Gothic-Light
+      - YuGothic Light
+      - YuGothic-Light
+      - 游ゴシック Light
+      - 游ゴシック-Light
+      # 游ゴシック Medium
+      - Yu Gothic M
+      - Yu Gothic-M
+      - Yu GothicM
+      - Yu Gothic Medium
+      - Yu Gothic-Medium
+      - YuGothic M
+      - YuGothic-M
+      - YuGothicM
+      - YuGothic Medium
+      - YuGothic-Medium
+      - 游ゴシック M
+      - 游ゴシック-M
+      - 游ゴシックM
+      - 游ゴシック Medium
+      - 游ゴシック-Medium
+      # 游ゴシック Bold
+      - Yu Gothic Bold
+      - Yu Gothic-Bold
+      - YuGothic Bold
+      - YuGothic-Bold
+      - 游ゴシック Bold
+      - 游ゴシック-Bold
+      # 游ゴシック UI
+      - 游ゴシック UI
+      - Yu Gothic UI
+      - YuGothic UI
+      - YuGothicUI
+      # BIZ UDPゴシック
+      - BIZ UDPゴシック
+      - BIZ UDPGothic
+      # その他
+      - UD Digi Kyokasho NP-R
+      - UD Digi Kyokasho NP-B
+      - Osaka
+      - Source Han Sans JP
+      # 中国語（簡体字・繁体字）
+      - Microsoft YaHei
+      - Microsoft YaHei UI
+      - 微软雅黑
+      - 微软雅黑 UI
+      - Microsoft JhengHei
+      - Microsoft JhengHei UI
+      - MicrosoftJhengHeiRegular
+      - 微軟正黑體
+      - 微軟正黑體 UI
+      - PingFang SC
+      - PingFang TC
+      - PingFang HK
+      - 苹方-简
+      - 蘋方-繁
+      - 蘋方-港
+      - Hiragino Sans GB
+      - 冬青黑体简体中文
+      - SimHei
+      - 黑体
+      # 特殊フォント
+      - system-ui
+      - -apple-system
+      - BlinkMacSystemFont
+      - ui-sans-serif
+      - X-LocaleSpecific
+      - X-LocaleSpecific-Light
+      - X-LocaleSpecific-Extrabold
+  latin-sans:
+    target: inter
+    families:
+      - Arial
+      - Helvetica
+      - Helvetica Neue
+      - Lucida Grande
+      - Lucida Sans Unicode
+      - Open Sans
+      - Roboto
+      - Segoe UI
+      - Tahoma
+      - Titillium Text
+      - Titillium Web
+      - TitilliumText22LRegular
+      - Trebuchet MS
+      - Verdana
+  japanese-serif:
+    target: ud-reimin
+    families:
+      - MS P明朝
+      - ＭＳ Ｐ明朝
+      - MS PMincho
+      - MS 明朝
+      - ＭＳ 明朝
+      - MS Mincho
+      - HGS明朝E
+      - HGSMinchoE
+      - Yu Mincho
+      - YuMincho
+      - 游明朝
+      - Source Han Serif JP
+      - ui-serif
+  latin-serif:
+    target: garamond
+    families:
+      - Times
+      - Times New Roman
+      - Georgia
+      - Cambria
+      - Palatino
+      - Palatino Linotype
+      - Book Antiqua
+  monospace:
+    target: udev-gothic-nf
+    families:
+      - MS Gothic
+      - MS ゴシック
+      - ＭＳ ゴシック
+      - BIZ UDゴシック
+      - BIZ UDGothic
+      - Andale Mono
+      - Consolas
+      - Courier
+      - Courier New
+      - Liberation Mono
+      - Lucida Console
+      - Menlo
+      - Monaco
+      - Roboto Mono
+      - Segoe UI Mono
+      - SF Mono
+      - SFMono-Medium
+      - Ubuntu Mono
+      - ui-monospace
+
+fonts:
+  ud-shin-go-nt:
+    normal:
+      100-300: PUDShinGoNTPr6N-Light
+      400: PUDShinGoNTPr6N-Regular
+      500: PUDShinGoNTPr6N-Medium
+      600: PUDShinGoNTPr6N-DeBold
+      700: PUDShinGoNTPr6N-Bold
+      800: PUDShinGoNTPr6N-Heavy
+      900: PUDShinGoNTPr6N-Ultra
+
+  gen-interface-jp:
+    normal:
+      100: GenInterfaceJP-Thin
+      200: GenInterfaceJP-ExtraLight
+      300: GenInterfaceJP-Light
+      400: GenInterfaceJP-Regular
+      500: GenInterfaceJP-Medium
+      600: GenInterfaceJP-SemiBold
+      700: GenInterfaceJP-Bold
+      800-900: GenInterfaceJP-ExtraBold
+
+  noto-sans-jp:
+    normal:
+      100: Noto-Sans-JP-Thin
+      200: Noto-Sans-JP-Light
+      300: Noto-Sans-JP-DemiLight
+      400: Noto-Sans-JP
+      500-600: Noto-Sans-JP-Medium
+      700: Noto-Sans-JP-Bold
+      800-900: Noto-Sans-JP-Black
+
+  inter:
+    normal:
+      100: [InterVariable-Text-Thin, Inter-Thin]
+      200: [InterVariable-Text-ExtraLight, Inter-ExtraLight]
+      300: [InterVariable-Text-Light, Inter-Light]
+      400: [InterVariable-Text, Inter-Regular]
+      500: [InterVariable-Text-Medium, Inter-Medium]
+      600: [InterVariable-Text-SemiBold, Inter-SemiBold]
+      700: [InterVariable-Text-Bold, Inter-Bold]
+      800: [InterVariable-Text-ExtraBold, Inter-ExtraBold]
+      900: [InterVariable-Text-Black, Inter-Black]
+    italic:
+      100: [InterVariableItalic-Text-Thin-Italic, Inter-ThinItalic]
+      200: [InterVariableItalic-Text-ExtraLight-Italic, Inter-ExtraLightItalic]
+      300: [InterVariableItalic-Text-Light-Italic, Inter-LightItalic]
+      400: [InterVariableItalic-Text-Italic, Inter-Italic]
+      500: [InterVariableItalic-Text-Medium-Italic, Inter-MediumItalic]
+      600: [InterVariableItalic-Text-SemiBold-Italic, Inter-SemiBoldItalic]
+      700: [InterVariableItalic-Text-Bold-Italic, Inter-BoldItalic]
+      800: [InterVariableItalic-Text-ExtraBold-Italic, Inter-ExtraBoldItalic]
+      900: [InterVariableItalic-Text-Black-Italic, Inter-BlackItalic]
+
+  ud-reimin:
+    normal:
+      100-300: PUDReiminPr6N-Light
+      400: PUDReiminPr6N-Regular
+      500: PUDReiminPr6N-Medium
+      700: PUDReiminPr6N-Bold
+      800: PUDReiminPr6N-ExBold
+      900: PUDReiminPr6N-Heavy
+
+  noto-serif-jp:
+    normal:
+      100-200: Noto-Serif-JP-ExtraLight
+      300: Noto-Serif-JP-Light
+      400: Noto-Serif-JP
+      500: Noto-Serif-JP-Medium
+      600: Noto-Serif-JP-SemiBold
+      700: Noto-Serif-JP-Bold
+      800-900: Noto-Serif-JP-Black
+
+  garamond:
+    normal:
+      400: Garamond
+      700: Garamond-Bold
+    italic:
+      400: Garamond-Italic
+
+  udev-gothic-nf:
+    normal:
+      400: UDEVGothicNF-Regular
+      700: UDEVGothicNF-Bold
+    italic:
+      400: UDEVGothicNF-Italic
+      700: UDEVGothicNF-BoldItalic
+
+  cascadia-mono:
+    normal:
+      400: CascadiaMonoRoman
+      700: CascadiaMonoRoman-Bold

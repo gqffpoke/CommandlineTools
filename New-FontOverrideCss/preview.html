@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フォント置換の確認 | New-FontOverrideCss</title>
+<style>
+  :root { color-scheme: light dark; font: 16px/1.6 system-ui; }
+  body { max-width: 76rem; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.5rem; }
+  fieldset { display: flex; gap: 1rem; flex-wrap: wrap; border-radius: .5rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #8886; }
+  th { font: 14px monospace; }
+  td { font-size: 22px; }
+  output { display: block; margin: 1rem 0; }
+  @font-face { font-family: "Helvetica Neue"; src: local("TimesNewRomanPSMT"); font-weight: 400; }
+  @font-face { font-family: "Missing face"; src: local("NotInstalled-28341"); }
+</style>
+<style id="override"></style>
+<h1>フォント置換の確認</h1>
+<p>通常のCSSを選び、適用前後を比較します。描画フォントは開発者ツールで確認してください。</p>
+<fieldset>
+  <legend>表示設定</legend>
+  <input type="file" accept=".css" aria-label="生成したCSS">
+  <label><input type="checkbox" checked> CSSを適用</label>
+  <label>ウェイト比較 <select></select></label>
+</fieldset>
+<output>CSS未選択</output>
+<table>
+  <thead><tr><th>weight</th><th>normal</th><th>italic</th><th>oblique</th></tr></thead>
+  <tbody id="weights"></tbody>
+</table>
+<h2>ファミリーとフォールバック</h2>
+<p>Helvetica Neue にはページ側の同名ルールがあります。Missing face は存在しないフェイスを指定しています。</p>
+<table><tbody id="families"></tbody></table>
+<script>
+  const select = document.querySelector('select');
+  const style = document.querySelector('#override');
+  const toggle = document.querySelector('[type=checkbox]');
+  const sample = 'あの空へ。永 0123 AgIl 🐈';
+  const names = ['MS PGothic', 'ＭＳ Ｐゴシック', 'Meiryo', 'メイリオ', '游明朝',
+    'Arial', 'Helvetica', 'Helvetica Neue', 'Georgia', 'Consolas', 'system-ui', 'Missing face'];
+  function cell(row, family, weight, variant) {
+    const td = row.insertCell();
+    td.style.fontFamily = (family === 'system-ui' ? family : '"' + family + '"') + ', serif';
+    td.style.fontWeight = weight;
+    td.style.fontStyle = variant;
+    td.textContent = sample;
+  }
+  function row(body, label) {
+    const tr = document.querySelector(body).insertRow();
+    tr.appendChild(document.createElement('th')).textContent = label;
+    return tr;
+  }
+  function render() {
+    document.querySelector('#weights').replaceChildren();
+    for (const weight of [100, 200, 300, 350, 400, 500, 600, 700, 800, 900]) {
+      const tr = row('#weights', weight);
+      for (const variant of ['normal', 'italic', 'oblique'])
+        cell(tr, select.value, weight, variant);
+    }
+  }
+  for (const name of names) {
+    select.add(new Option(name, name));
+    cell(row('#families', name), name, 400, 'normal');
+  }
+  select.onchange = render;
+  toggle.onchange = () => style.sheet.disabled = !toggle.checked;
+  document.querySelector('[type=file]').onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    style.textContent = await file.text();
+    toggle.onchange();
+    document.querySelector('output').textContent = file.name + ' · ' + style.sheet.cssRules.length + ' rules';
+  };
+  render();
+</script>
+</html>

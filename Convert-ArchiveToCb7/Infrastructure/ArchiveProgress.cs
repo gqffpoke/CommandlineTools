@@ -69,7 +69,10 @@ internal sealed class ArchiveProgress
         {
             var interval = (total + 9L) / 10;
             if (completed > 0 && (completed == total || completed % interval == 0))
+            {
                 Log(status);
+            }
+
             return;
         }
 

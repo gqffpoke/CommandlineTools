@@ -14,15 +14,15 @@ internal static class Diagnostics
     }));
 
     /// <summary>標準エラーでライブ表示が可能な場合に、進捗と診断で共有するコンソールを取得します。</summary>
-    /// <value>標準エラーがANSI対応の対話端末なら共有コンソール、それ以外は <see langword="null"/> です。</value>
+    /// <value>標準エラーがANSI対応の対話端末なら共有コンソール、それ以外は <see langword="null" /> です。</value>
     internal static IAnsiConsole? InteractiveErrorConsole =>
-        !Console.IsErrorRedirected && ErrorConsole.Value.Profile.Capabilities is { Ansi: true, Interactive: true }
+        !Console.IsErrorRedirected && ErrorConsole.Value.Profile.Capabilities is { Ansi: true, Interactive: true, }
             ? ErrorConsole.Value
             : null;
 
     /// <summary>例外がファイル、外部ツール、引数などに起因する処理上の失敗として扱われるか判定します。</summary>
     /// <param name="error">判定する例外です。</param>
-    /// <returns>通常の処理エラーとして診断を出す対象なら <see langword="true"/>、それ以外は <see langword="false"/> です。</returns>
+    /// <returns>通常の処理エラーとして診断を出す対象なら <see langword="true" />、それ以外は <see langword="false" /> です。</returns>
     internal static bool IsOperationalError(Exception error) =>
         error is IOException or InvalidDataException or UnauthorizedAccessException or
             ArgumentException or ExternalException;
@@ -34,8 +34,12 @@ internal static class Diagnostics
     {
         var line = $"[{DateTimeOffset.Now:HH:mm:ss}] {message}";
         if (InteractiveErrorConsole is { } console)
+        {
             console.WriteLine(line);
+        }
         else
+        {
             Console.Error.WriteLine(line);
+        }
     }
 }

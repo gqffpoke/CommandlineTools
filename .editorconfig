@@ -1,0 +1,16 @@
+[*.cs]
+
+# ファイル末尾の改行
+insert_final_newline = true
+
+# 中括弧を常に使用する
+csharp_prefer_braces = true
+
+# 複数行に末尾カンマを付ける
+trailing_comma_in_multiline_lists = false
+
+# expression body の使用
+csharp_style_expression_bodied_constructors = true
+csharp_style_expression_bodied_methods = true
+csharp_style_expression_bodied_operators = true
+csharp_style_expression_bodied_local_functions = true

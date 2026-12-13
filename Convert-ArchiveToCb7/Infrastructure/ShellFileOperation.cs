@@ -15,7 +15,7 @@ internal partial interface IFileOperation
     void Advise(nint sink, out uint cookie);
 
     /// <summary>進捗通知の登録を解除します。</summary>
-    /// <param name="cookie"><see cref="Advise"/> が返した登録識別子です。</param>
+    /// <param name="cookie"><see cref="Advise" /> が返した登録識別子です。</param>
     void Unadvise(uint cookie);
 
     /// <summary>予約したファイル操作に適用するオプションを設定します。</summary>
@@ -99,7 +99,7 @@ internal partial interface IFileOperation
     void NewItem(nint destination, uint attributes, nint name, nint template, nint sink);
 
     /// <summary>予約したファイル操作を実行し、登録された進捗シンクに通知します。</summary>
-    /// <remarks>実行後に <see cref="GetAnyOperationsAborted"/> を呼び、個別の操作が中止されたかを確認できます。</remarks>
+    /// <remarks>実行後に <see cref="GetAnyOperationsAborted" /> を呼び、個別の操作が中止されたかを確認できます。</remarks>
     void PerformOperations();
 
     /// <summary>実行した操作のうち、完了前に中止されたものがあるか確認します。</summary>
@@ -115,19 +115,22 @@ internal partial interface IFileOperationProgressSink
 {
     /// <summary>一連のファイル操作が始まる直前に呼ばれます。</summary>
     /// <returns>通知への応答を示すHRESULTです。</returns>
-    [PreserveSig] int StartOperations();
+    [PreserveSig]
+    int StartOperations();
 
     /// <summary>最後のファイル操作が完了した後に呼ばれます。</summary>
     /// <param name="result">一連のファイル操作の結果を示すHRESULTです。</param>
     /// <returns>通知への応答を示すHRESULTです。</returns>
-    [PreserveSig] int FinishOperations(int result);
+    [PreserveSig]
+    int FinishOperations(int result);
 
     /// <summary>項目の名前変更を始める直前に呼ばれます。</summary>
     /// <param name="flags">Shellが適用する転送フラグです。</param>
     /// <param name="item">名前を変更するShell項目へのポインターです。</param>
     /// <param name="name">変更後の名前のUTF-16文字列へのポインターです。</param>
     /// <returns>操作の続行可否を示すHRESULTです。</returns>
-    [PreserveSig] int PreRenameItem(uint flags, nint item, nint name);
+    [PreserveSig]
+    int PreRenameItem(uint flags, nint item, nint name);
 
     /// <summary>項目の名前変更を試みた後に呼ばれます。</summary>
     /// <param name="flags">Shellが適用した転送フラグです。</param>
@@ -136,7 +139,8 @@ internal partial interface IFileOperationProgressSink
     /// <param name="result">名前変更の結果を示すHRESULTです。</param>
     /// <param name="created">変更後のShell項目へのポインターです。項目が得られなければ <c>0</c> です。</param>
     /// <returns>通知への応答を示すHRESULTです。</returns>
-    [PreserveSig] int PostRenameItem(uint flags, nint item, nint name, int result, nint created);
+    [PreserveSig]
+    int PostRenameItem(uint flags, nint item, nint name, int result, nint created);
 
     /// <summary>項目の移動を始める直前に呼ばれます。</summary>
     /// <param name="flags">Shellが適用する転送フラグです。</param>
@@ -144,7 +148,8 @@ internal partial interface IFileOperationProgressSink
     /// <param name="destination">移動先フォルダーを表すShell項目へのポインターです。</param>
     /// <param name="name">移動後に指定した名前へのポインターです。名前の指定を省略した場合は <c>0</c> です。</param>
     /// <returns>操作の続行可否を示すHRESULTです。</returns>
-    [PreserveSig] int PreMoveItem(uint flags, nint item, nint destination, nint name);
+    [PreserveSig]
+    int PreMoveItem(uint flags, nint item, nint destination, nint name);
 
     /// <summary>項目の移動を試みた後に呼ばれます。</summary>
     /// <param name="flags">Shellが適用した転送フラグです。</param>
@@ -154,7 +159,8 @@ internal partial interface IFileOperationProgressSink
     /// <param name="result">移動の結果を示すHRESULTです。</param>
     /// <param name="created">移動後のShell項目へのポインターです。項目が得られなければ <c>0</c> です。</param>
     /// <returns>通知への応答を示すHRESULTです。</returns>
-    [PreserveSig] int PostMoveItem(uint flags, nint item, nint destination, nint name, int result, nint created);
+    [PreserveSig]
+    int PostMoveItem(uint flags, nint item, nint destination, nint name, int result, nint created);
 
     /// <summary>項目のコピーを始める直前に呼ばれます。</summary>
     /// <param name="flags">Shellが適用する転送フラグです。</param>
@@ -162,7 +168,8 @@ internal partial interface IFileOperationProgressSink
     /// <param name="destination">コピー先フォルダーを表すShell項目へのポインターです。</param>
     /// <param name="name">コピー先に指定した名前へのポインターです。名前の指定を省略した場合は <c>0</c> です。</param>
     /// <returns>操作の続行可否を示すHRESULTです。</returns>
-    [PreserveSig] int PreCopyItem(uint flags, nint item, nint destination, nint name);
+    [PreserveSig]
+    int PreCopyItem(uint flags, nint item, nint destination, nint name);
 
     /// <summary>項目のコピーを試みた後に呼ばれます。</summary>
     /// <param name="flags">Shellが適用した転送フラグです。</param>
@@ -172,13 +179,15 @@ internal partial interface IFileOperationProgressSink
     /// <param name="result">コピーの結果を示すHRESULTです。</param>
     /// <param name="created">コピー先にできたShell項目へのポインターです。項目が得られなければ <c>0</c> です。</param>
     /// <returns>通知への応答を示すHRESULTです。</returns>
-    [PreserveSig] int PostCopyItem(uint flags, nint item, nint destination, nint name, int result, nint created);
+    [PreserveSig]
+    int PostCopyItem(uint flags, nint item, nint destination, nint name, int result, nint created);
 
     /// <summary>項目の削除を始める直前に呼ばれます。</summary>
     /// <param name="flags">ゴミ箱の利用可否などを表すShellの転送フラグです。</param>
     /// <param name="item">削除対象のShell項目へのポインターです。</param>
     /// <returns>操作の続行可否を示すHRESULTです。</returns>
-    [PreserveSig] int PreDeleteItem(uint flags, nint item);
+    [PreserveSig]
+    int PreDeleteItem(uint flags, nint item);
 
     /// <summary>項目の削除を試みた後に呼ばれます。</summary>
     /// <param name="flags">Shellが適用した転送フラグです。</param>
@@ -186,14 +195,16 @@ internal partial interface IFileOperationProgressSink
     /// <param name="result">削除の結果を示すHRESULTです。</param>
     /// <param name="recycled">ゴミ箱に作成されたShell項目へのポインターです。項目が得られなければ <c>0</c> です。</param>
     /// <returns>通知への応答を示すHRESULTです。</returns>
-    [PreserveSig] int PostDeleteItem(uint flags, nint item, int result, nint recycled);
+    [PreserveSig]
+    int PostDeleteItem(uint flags, nint item, int result, nint recycled);
 
     /// <summary>項目の作成を始める直前に呼ばれます。</summary>
     /// <param name="flags">Shellが適用する転送フラグです。</param>
     /// <param name="destination">作成先フォルダーを表すShell項目へのポインターです。</param>
     /// <param name="name">項目の名前のUTF-16文字列へのポインターです。</param>
     /// <returns>操作の続行可否を示すHRESULTです。</returns>
-    [PreserveSig] int PreNewItem(uint flags, nint destination, nint name);
+    [PreserveSig]
+    int PreNewItem(uint flags, nint destination, nint name);
 
     /// <summary>項目の作成を試みた後に呼ばれます。</summary>
     /// <param name="flags">Shellが適用した転送フラグです。</param>
@@ -204,23 +215,28 @@ internal partial interface IFileOperationProgressSink
     /// <param name="result">項目の作成結果を示すHRESULTです。</param>
     /// <param name="created">作成したShell項目へのポインターです。項目が得られなければ <c>0</c> です。</param>
     /// <returns>通知への応答を示すHRESULTです。</returns>
-    [PreserveSig] int PostNewItem(uint flags, nint destination, nint name, nint template, uint attributes, int result, nint created);
+    [PreserveSig]
+    int PostNewItem(uint flags, nint destination, nint name, nint template, uint attributes, int result, nint created);
 
     /// <summary>一連のファイル操作の進捗の目安を受け取ります。</summary>
     /// <param name="total">Shellが見積もった作業量の合計です。</param>
     /// <param name="completed">完了した作業量の見積もりです。</param>
     /// <returns>通知への応答を示すHRESULTです。</returns>
-    [PreserveSig] int UpdateProgress(uint total, uint completed);
+    [PreserveSig]
+    int UpdateProgress(uint total, uint completed);
 
     /// <summary>タイマーのリセット用に予約されたコールバックです。</summary>
     /// <returns>通知への応答を示すHRESULTです。</returns>
-    [PreserveSig] int ResetTimer();
+    [PreserveSig]
+    int ResetTimer();
 
     /// <summary>タイマーの一時停止用に予約されたコールバックです。</summary>
     /// <returns>通知への応答を示すHRESULTです。</returns>
-    [PreserveSig] int PauseTimer();
+    [PreserveSig]
+    int PauseTimer();
 
     /// <summary>タイマーの再開用に予約されたコールバックです。</summary>
     /// <returns>通知への応答を示すHRESULTです。</returns>
-    [PreserveSig] int ResumeTimer();
+    [PreserveSig]
+    int ResumeTimer();
 }

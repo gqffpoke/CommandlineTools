@@ -38,7 +38,9 @@ internal static partial class RecycleBin
                     operation.PerformOperations();
                     operation.GetAnyOperationsAborted(out var aborted);
                     if (aborted != 0 || !sink.Recycled || File.Exists(path))
+                    {
                         throw new IOException($"ゴミ箱への移動を確認できませんでした。 {path}");
+                    }
                 }
                 finally
                 {
@@ -65,7 +67,8 @@ internal static partial class RecycleBin
     [LibraryImport("ole32.dll")]
     private static partial int CoCreateInstance(
         in Guid classId, nint outer, uint classContext, in Guid iid,
-        [MarshalUsing(typeof(UniqueComInterfaceMarshaller<IFileOperation>))] out IFileOperation operation);
+        [MarshalUsing(typeof(UniqueComInterfaceMarshaller<IFileOperation>))]
+        out IFileOperation operation);
 
     [LibraryImport("shell32.dll", StringMarshalling = StringMarshalling.Utf16)]
     private static partial int SHCreateItemFromParsingName(string path, nint bindContext, in Guid iid, out nint item);

@@ -8,8 +8,9 @@ internal static class ProcessRunner
 {
     /// <summary>外部コマンドを実行し、呼び出し元のスレッドで完了を待ちます。</summary>
     /// <remarks>Windows Shellを使うアーカイブ確定処理が同じSTAスレッドで続行できるよう、同期的に待機します。</remarks>
-    /// <inheritdoc cref="RunToolAsync(string, string, CancellationToken, string[])"/>
-    internal static string RunTool(string executable, string directory, CancellationToken token, params string[] arguments) =>
+    /// <inheritdoc cref="RunToolAsync(string, string, CancellationToken, string[])" />
+    internal static string RunTool(string executable, string directory, CancellationToken token,
+        params string[] arguments) =>
         RunToolAsync(executable, directory, token, arguments).GetAwaiter().GetResult();
 
     /// <summary>外部コマンドを実行し、標準出力と標準エラーを非同期で読み取ります。</summary>
@@ -22,7 +23,7 @@ internal static class ProcessRunner
     /// <exception cref="ToolExitException">プロセスが0以外の終了コードを返しました。標準出力と標準エラーを参照できます。</exception>
     /// <exception cref="IOException">プロセスとの入出力に失敗しました。</exception>
     /// <exception cref="System.ComponentModel.Win32Exception">プロセスの起動または停止の要求に失敗しました。</exception>
-    /// <exception cref="OperationCanceledException"><paramref name="token"/> によって実行が中断されました。</exception>
+    /// <exception cref="OperationCanceledException"><paramref name="token" /> によって実行が中断されました。</exception>
     internal static async Task<string> RunToolAsync(
         string executable, string directory, CancellationToken token, params string[] arguments)
     {
@@ -38,10 +39,12 @@ internal static class ProcessRunner
             CreateNoWindow = true,
         };
         foreach (var argument in arguments)
+        {
             start.ArgumentList.Add(argument);
+        }
 
         token.ThrowIfCancellationRequested();
-        using var process = new Process { StartInfo = start };
+        using var process = new Process { StartInfo = start, };
         process.Start();
         process.StandardInput.Close();
         var output = process.StandardOutput.ReadToEndAsync();
@@ -55,12 +58,15 @@ internal static class ProcessRunner
             try
             {
                 if (!process.HasExited)
-                    process.Kill(entireProcessTree: true);
+                {
+                    process.Kill(true);
+                }
             }
             catch (InvalidOperationException) when (process.HasExited)
             {
                 // 終了確認から停止要求までの間に自然終了した。
             }
+
             await process.WaitForExitAsync();
             await Task.WhenAll(output, errors);
             throw;
@@ -74,6 +80,7 @@ internal static class ProcessRunner
             throw new ToolExitException(
                 $"{Path.GetFileName(executable)} が終了コード {process.ExitCode} を返しました。 {details}", stdout, stderr);
         }
+
         return stdout;
     }
 }
@@ -82,7 +89,8 @@ internal static class ProcessRunner
 /// <param name="message">ツール名、終了コード、診断を含むメッセージです。</param>
 /// <param name="standardOutput">プロセスが書き出した標準出力です。</param>
 /// <param name="standardError">プロセスが書き出した標準エラーです。</param>
-internal sealed class ToolExitException(string message, string standardOutput, string standardError) : IOException(message)
+internal sealed class ToolExitException(string message, string standardOutput, string standardError)
+    : IOException(message)
 {
     /// <summary>失敗したプロセスの標準出力を取得します。</summary>
     /// <value>読み取った標準出力です。書き込みがなければ空文字列です。</value>

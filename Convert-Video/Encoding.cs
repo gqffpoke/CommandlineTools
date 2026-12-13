@@ -167,11 +167,10 @@ internal static partial class Program
             throw new OperationCanceledException();
     }
 
-    private static void Encode(Job j, StreamWriter log, double duration, int done)
+    private static void Encode(Job j, StreamWriter log, double duration, int done, ActiveTimer attempt)
     {
         var args = Arguments(j);
         log.WriteLine(Command(args));
-        var clock = Stopwatch.StartNew();
 
         int Total()
         {
@@ -181,8 +180,10 @@ internal static partial class Program
         var sample = new EncodeSample();
         using var display = new ProgressDisplay(
             j,
-            new Snapshot(done, Total(), duration, TimeSpan.Zero, sample)
+            new Snapshot(done, Total(), duration, attempt.Elapsed, sample)
         );
+        // 速度には入力検査やジョブ準備の時間を含めない。
+        var encoder = new ActiveTimer();
         using var child = Start("ffmpeg", args);
 
         var stderr = Task.Run(async () =>
@@ -200,7 +201,7 @@ internal static partial class Program
 
         void Update(bool final = false)
         {
-            var elapsed = clock.Elapsed;
+            var elapsed = attempt.Elapsed;
             if (!final && elapsed < nextRefresh)
                 return;
             nextRefresh = elapsed + TimeSpan.FromMilliseconds(400);
@@ -237,7 +238,7 @@ internal static partial class Program
                 if (!line.StartsWith("progress="))
                     continue;
                 CheckStop(j);
-                sample = EncodeSample.Parse(values);
+                sample = EncodeSample.Parse(values, encoder.RateCorrection());
                 values.Clear();
                 Update(line == "progress=end");
             }

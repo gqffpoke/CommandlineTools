@@ -115,9 +115,9 @@ internal static partial class Program
         return new Rows(rows);
     }
 
-    private static void History(Job job, string state, string? error = null)
+    private static void History(Job job, string state, string? error = null, TimeSpan? duration = null)
     {
-        var elapsed = Clock((DateTime.UtcNow - job.Started)?.TotalSeconds);
+        var elapsed = Clock(duration?.TotalSeconds);
         var prefix = state switch
         {
             "Completed" => "✓",

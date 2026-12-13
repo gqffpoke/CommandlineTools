@@ -21,13 +21,13 @@ internal static partial class Program
             File.Delete(j.Temp);
     }
 
-    private static void Finish(Job j, string state, string? error = null)
+    private static void Finish(Job j, string state, ActiveTimer? attempt, string? error = null)
     {
         Save(j with { State = state, Finished = DateTime.UtcNow, Error = error });
-        History(j, state, error);
+        History(j, state, error, attempt?.Elapsed);
     }
 
-    private static void Publish(Job j)
+    private static void Publish(Job j, ActiveTimer? attempt)
     {
         var temp = j.Temp!;
         if (File.Exists(temp))
@@ -44,7 +44,7 @@ internal static partial class Program
                 if (!j.Overwrite)
                 {
                     Cleanup(j);
-                    Finish(j, "Skipped");
+                    Finish(j, "Skipped", attempt);
                     return;
                 }
 
@@ -61,7 +61,7 @@ internal static partial class Program
                 catch (IOException) when (!j.Overwrite && File.Exists(j.Output))
                 {
                     Cleanup(j);
-                    Finish(j, "Skipped");
+                    Finish(j, "Skipped", attempt);
                     return;
                 }
             }
@@ -81,7 +81,7 @@ internal static partial class Program
             );
         }
 
-        Finish(j, "Completed");
+        Finish(j, "Completed", attempt);
         try
         {
             if (File.Exists(j.Backup))
@@ -120,14 +120,15 @@ internal static partial class Program
                 try
                 {
                     var verified = j.VerifiedSize > 0 ? j : Verify(j, Probe(j.Input));
-                    Publish(verified);
+                    // 以前のプロセスの測定値は復元できないため日時の差で代用しない。
+                    Publish(verified, null);
                 }
                 catch (Exception e) when (e is IOException or InvalidDataException)
                 {
                     Console.Error.WriteLine(
                         $"Warning: Recovery requires inspection of {j.Temp}, {j.Output}, {j.Backup}."
                     );
-                    Finish(j, "Failed", e.Message);
+                    Finish(j, "Failed", null, e.Message);
                     result = 1;
                 }
 
@@ -149,7 +150,7 @@ internal static partial class Program
         return result;
     }
 
-    private static int Execute(Job j, string version, int done)
+    private static int Execute(Job j, string version, int done, ActiveTimer attempt)
     {
         var publishing = false;
         diskFull = false;
@@ -164,14 +165,14 @@ internal static partial class Program
                 CheckStop(j);
                 if (!j.Overwrite && File.Exists(j.Output))
                 {
-                    Finish(j, "Skipped");
+                    Finish(j, "Skipped", attempt);
                     return 0;
                 }
 
                 Directory.CreateDirectory(Path.GetDirectoryName(j.Output)!);
                 var source = Probe(j.Input);
                 CheckStop(j);
-                Encode(j, log, source.Duration, done);
+                Encode(j, log, source.Duration, done, attempt);
                 Atomic(() =>
                 {
                     CheckStop(j);
@@ -180,7 +181,7 @@ internal static partial class Program
                 });
                 j = Verify(j, source);
                 publishing = true;
-                Publish(j);
+                Publish(j, attempt);
                 return 0;
             }
             catch (Exception e)
@@ -190,6 +191,7 @@ internal static partial class Program
             }
             finally
             {
+                log.WriteLine($"Elapsed: {Clock(attempt.Elapsed.TotalSeconds)}");
                 log.WriteLine($"End: {DateTime.UtcNow:O}");
             }
         }
@@ -203,12 +205,12 @@ internal static partial class Program
                     Delete(j);
                     Exec("DELETE FROM control WHERE key='remove'");
                 });
-                History(j, "Removed");
+                History(j, "Removed", duration: attempt.Elapsed);
                 return 0;
             }
 
             Save(j with { State = "Interrupted" });
-            History(j, "Interrupted");
+            History(j, "Interrupted", duration: attempt.Elapsed);
             return 130;
         }
         catch (Exception e) when (!publishing && e is not SqliteException)
@@ -222,12 +224,12 @@ internal static partial class Program
             )
             {
                 Save(j with { State = "Interrupted", Error = e.Message });
-                History(j, "Interrupted");
+                History(j, "Interrupted", duration: attempt.Elapsed);
                 Console.Error.WriteLine(e.Message);
                 return 4;
             }
 
-            Finish(j, "Failed", e.Message);
+            Finish(j, "Failed", attempt, e.Message);
             return 1;
         }
     }
@@ -252,6 +254,7 @@ internal static partial class Program
             if (!Acquire(Gate, 30000))
                 return 3;
             Job? next;
+            ActiveTimer attempt;
             try
             {
                 if (cancelled || Request("stop") is "now" or "after")
@@ -265,6 +268,7 @@ internal static partial class Program
                 }
 
                 var temp = Temporary(next);
+                attempt = new ActiveTimer();
                 next = next with
                 {
                     State = "Running",
@@ -285,7 +289,7 @@ internal static partial class Program
             }
 
             Warn([next]);
-            var code = Execute(next, version, done++);
+            var code = Execute(next, version, done++, attempt);
             if (code > 1)
                 return code;
             result = Math.Max(result, code);

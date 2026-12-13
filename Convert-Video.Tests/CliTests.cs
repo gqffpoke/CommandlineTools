@@ -305,6 +305,7 @@ public sealed class CliTests
         s.Run(0, "retry");
         s.Run(1, "resume");
         await Assert.That(s.Run(0, "log", "--attempt", "2", "1")).Contains("changed");
+        await Assert.That(s.Run(0, "log", "1")).Contains("Elapsed: ");
         await Assert.That(File.ReadAllText(s.FilePath("b.mkv"))).IsEqualTo("keep");
     }
 
@@ -370,11 +371,12 @@ public sealed class CliTests
             cmd.CommandText = "SELECT body FROM jobs";
             var body = JsonNode.Parse((string)cmd.ExecuteScalar()!)!;
             body["state"] = "Finalizing";
+            body["started"] = DateTime.UtcNow.AddHours(-10).ToString("O");
             cmd.CommandText = "UPDATE jobs SET state='Finalizing',body=$body";
             cmd.Parameters.AddWithValue("$body", body.ToJsonString());
             cmd.ExecuteNonQuery();
         }
-        s.Run(0, "run");
+        await Assert.That(s.Run(0, "run")).Contains("N/A");
         await Assert.That(s.Run(0, "list", "--all", "--json")).Contains("\"attempt\":1");
         await Assert.That(s.Run(0, "list", "--all")).Contains("Completed");
     }
@@ -476,6 +478,7 @@ public sealed class CliTests
                     .That(await worker.StandardOutput.ReadToEndAsync())
                     .Contains("#1 Interrupted");
                 await Assert.That(s.Run(0, "list")).Contains("Interrupted");
+                await Assert.That(s.Run(0, "log", "1")).Contains("Elapsed: ");
             }
             finally
             {

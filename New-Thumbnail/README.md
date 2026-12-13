@@ -17,7 +17,7 @@
 ```powershell
 New-Thumbnail.exe -c 6 -r 6 -w 2000 ".\動画 1.mkv"
 New-Thumbnail.exe -c 5 -r 3 -w 1600 ".\動画 1.mkv" ".\動画 フォルダー"
-New-Thumbnail.exe -c 6 -r 6 -w 2000 --recursive ".\動画 フォルダー"
+New-Thumbnail.exe -c 6 -r 6 -w 2000 -j 4 --recursive ".\動画 フォルダー"
 ```
 
 フォルダーは既定で直下だけを検索します。`--recursive` を指定するとサブフォルダーも検索します。フォルダー列挙では再解析ポイントをたどりません。絶対パスが同じ動画は、大文字小文字の違いを含めて1回だけ処理します。
@@ -40,17 +40,24 @@ New-Thumbnail.exe -c 6 -r 6 -w 2000 -o ".\出力 先\一覧.jxl" ".\動画 1.mkv
 | `-g`、`--gap N` | 8 | コマ間の余白。単位はpx |
 | `-w`、`--width N` | — | 必須。余白込みの完成幅。最大8192 px |
 | `-d`、`--distance N` | 1 | 画質を指定する距離。0は可逆。正の値は15まで指定でき、小さいほど高画質 |
+| `-j`、`--jobs N` | 自動 | 同時に処理する動画数の上限。1～8の整数 |
 | `--recursive` | オフ | サブフォルダーを含めて動画を探す |
 | `--overwrite` | オフ | 新しい画像の生成成功後、既存の出力を置き換える |
 | `-o`、`--output PATH` | | 動画1本を直接指定したときの出力先 |
 | `-h`、`--help` | | ヘルプを表示 |
-| `-v`、`--version` | | 単独で指定してバージョンを表示 |
+| `--version` | | 単独で指定してバージョンを表示 |
 
 外周と間隔を引いた後、黒枠込みで1列につき最低3 pxが必要です。完成高さは動画の表示アスペクト比と行数から計算し、最大8192 pxかつ32 Miピクセルまでを扱います。動画区間を均等に分けた目標時刻の付近からキーフレームを選ぶため、同じ場面が複数コマに入ることがあります。JPEG XLのエンコード労力は9固定です。
 
+## 並列処理
+
+`-j 1` で1本ずつ処理します。省略時は .NET が認識した論理プロセッサ数を4で割り、小数点以下を切り捨てて1～4に収めます。8論理プロセッサでは2本、16以上では4本です。動画数より多くの処理は開始しません。
+
+各動画の処理が終わると、空いた枠で次の動画を開始します。6列×6行ならFFmpegは動画1本につき36入力を開きます。メモリ使用量や同時シークが増えるため、4K動画やHDD、NASで遅くなる場合は `-j 1` と `-j 2` も試してください。画質やフレームの選び方は並列数に依存しません。
+
 ## 設定ファイル
 
-ホームフォルダーの `~/.config/new-thumbnail/config` があれば、`-c`、`-r`、`-m`、`-g`、`-w`、`-d` の値を読み込みます。短い形式と長い形式を混在でき、`#` 以降はコメントです。コマンドラインで指定した項目は設定ファイルより優先します。ファイル内で同じ項目を複数回指定した場合は最後の値を使います。
+ホームフォルダーの `~/.config/new-thumbnail/config` があれば、`-c`、`-r`、`-m`、`-g`、`-w`、`-d`、`-j` の値を読み込みます。短い形式と長い形式を混在でき、`#` 以降はコメントです。コマンドラインで指定した項目は設定ファイルより優先します。ファイル内で同じ項目を複数回指定した場合は最後の値を使います。
 
 ```text
 # 5列×4行、幅1600 px
@@ -58,11 +65,20 @@ New-Thumbnail.exe -c 6 -r 6 -w 2000 -o ".\出力 先\一覧.jxl" ".\動画 1.mkv
 -m 12 -g 6
 --width=1600
 --distance 0.8
+--jobs 2
 ```
 
 ## 出力と終了コード
 
-変換に成功した出力の絶対パスを標準出力へ1行ずつ書きます。進捗、スキップ、診断は標準エラーに出力します。動画単位のエラーが起きた場合は次の動画に進みます。`Ctrl+C` で中断すると実行中の外部プロセスを停止し、一時出力を片付けます。
+標準出力には生成に成功した画像の絶対パスだけを入力順に1行ずつ書きます。フォルダー内ではパスのソート順です。先頭の動画に時間がかかると、後続の画像が生成済みでもパスの出力は保留されます。失敗やスキップが確定した動画は飛ばします。
+
+進捗と診断は標準エラーに出します。対話端末では1本なら処理段階、複数なら全体の完了率（成功・スキップ・失敗を含む）、実行中の動画と経過時間を表示します。標準エラーをリダイレクトすると、処理開始や段階変更を動画別のログとして記録します。
+
+動画単位の失敗後も他の動画の処理を続けます。全件スキップの場合はFFmpegとffprobeを検索しません。必要なツールが見つからない場合はバッチを停止します。
+
+`Ctrl+C` で新規処理を止め、実行中の外部プロセスを停止して一時出力を片付けます。確定済みの画像は残し、保留中の成功パスも出力します。作業フォルダーの削除は最大3回試し、残った場合は警告にパスを表示します。
+
+`--overwrite` なしで生成中に別の処理が先に出力を作成した場合はスキップします。別名パスや別プロセスから同じ出力先に対して `--overwrite` を使うと、最後に確定した画像が残ります。
 
 | 終了コード | 意味 |
 | --- | --- |
@@ -73,7 +89,7 @@ New-Thumbnail.exe -c 6 -r 6 -w 2000 -o ".\出力 先\一覧.jxl" ".\動画 1.mkv
 
 ## Native AOTでの発行と確認
 
-.NET 11 SDKと、Visual Studioの「C++によるデスクトップ開発」ワークロードを用意します。リポジトリのルートで実行してください。
+.NET 11 SDKと、Visual Studioの「C++によるデスクトップ開発」ワークロードを用意します。リポジトリのルートで実行してください。通常のpublishでは実行ファイルがユーザーの `.local\bin` と `SendTo` にもコピーされます。
 
 ```powershell
 dotnet build .\CommandlineTools.slnx -c Release
@@ -88,30 +104,34 @@ $exe = Join-Path $publish 'New-Thumbnail.exe'
 - 出力は `ffprobe -count_frames` でコーデック、寸法、フレーム数を確認できます。16:9の動画に `-c 6 -r 6 -w 2000 -m 9 -g 8` を指定すると、2000×1156のJPEG XL 1フレームが生成されます。
 - `-d 0` と `-d 1` で同じ動画から生成した画像を復号し、合成画像のRGB24ハッシュと比較して可逆性を確認します。
 
-## 実行時間の計測
+## 自動テスト
 
-6列×6行、幅2000 px、距離1でウォームアップを1回行い、続いて5回の経過時間を測ります。計測には動画情報取得、シーク、合成、JPEG XLエンコード、出力確定を含みます。動画のコピーを `$video` に指定してください。
+テストには `libx264` と `testsrc2` も必要です。通常のRelease版と上で発行したNative AOT版の両方でCLIの挙動を確認できます。
 
 ```powershell
-$options = @('--overwrite', '-c', '6', '-r', '6', '-m', '9', '-g', '8', '-w', '2000', '-d', '1')
-& $exe @options $video
-if ($LASTEXITCODE -ne 0) { throw 'ウォームアップに失敗しました。' }
-
-$times = foreach ($attempt in 1..5) {
-    $elapsed = Measure-Command {
-        & $exe @options $video | Out-Null
-        if ($LASTEXITCODE -ne 0) { throw 'コンタクトシートの生成に失敗しました。' }
-        if (-not (Test-Path -LiteralPath "$video.jxl" -PathType Leaf)) {
-            throw 'JPEG XLが見つかりません。'
-        }
-    }
-    $elapsed.TotalSeconds
-}
-$sorted = @($times | Sort-Object)
-[pscustomobject]@{
-    MedianSeconds = $sorted[2]
-    MinSeconds = $sorted[0]
-    MaxSeconds = $sorted[4]
-    OutputBytes = (Get-Item -LiteralPath "$video.jxl").Length
+dotnet run --project .\New-Thumbnail.Tests -c Release
+$env:THUMBNAIL_TEST_EXE = $exe
+try {
+    dotnet run --project .\New-Thumbnail.Tests -c Release --no-build
+} finally {
+    Remove-Item Env:THUMBNAIL_TEST_EXE
 }
 ```
+
+## 実行時間の計測
+
+PowerShell 7.4以上で実行します。次の例は36秒のH.264動画を16本用意します。1本と4本のケースではコピー数を調整してください。
+
+```powershell
+$inputDir = [IO.Directory]::CreateTempSubdirectory('thumbnail-input-').FullName
+$video = Join-Path $inputDir '00.mp4'
+ffmpeg -v error -f lavfi -i testsrc2=size=1920x1080:rate=24 -t 36 -c:v libx264 -preset ultrafast -g 24 $video
+1..15 | ForEach-Object { Copy-Item -LiteralPath $video -Destination (Join-Path $inputDir ('{0:D2}.mp4' -f $_)) }
+
+.\New-Thumbnail\benchmarks\Measure-Performance.ps1 -Executable $exe `
+    -InputDirectory $inputDir -Jobs 1,2,4,8 -Iterations 5
+```
+
+スクリプトは入力直下の動画を一時フォルダーにコピーし、コピーに対して6列×6行、幅2000 px、距離1で各条件1回のウォームアップ後に計測します。計測先を変えるには `-WorkDirectory` を指定します。スクリプトの作業コピーは終了時に削除します。上の例で作成した入力フォルダーは残ります。
+
+`-BaselineExecutable` で変更前の実行ファイルを指定すると、並列数を渡さずに比較元として計測します。省略時は指定した最小の並列数が比較元です。処理時間の中央値・最小値・最大値、1本当たりの秒数、毎分の処理数、速度比を出力します。CPU使用率、合計ワーキングセットのピーク、子プロセス数は約100ms間隔で観測した概算です。短時間の処理やピークを捉えられないことがあります。

@@ -2,5 +2,6 @@
   <Project Path="Convert-ArchiveToCb7/Convert-ArchiveToCb7.csproj" />
   <Project Path="Convert-Video.Tests/Convert-Video.Tests.csproj" />
   <Project Path="Convert-Video/Convert-Video.csproj" />
+  <Project Path="New-Thumbnail.Tests/New-Thumbnail.Tests.csproj" />
   <Project Path="New-Thumbnail/New-Thumbnail.csproj" />
 </Solution>

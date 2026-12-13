@@ -9,7 +9,8 @@ namespace New_Thumbnail;
 /// <param name="Gap">コマ間の余白をピクセルで表した値です。</param>
 /// <param name="Width">余白込みの完成幅をピクセルで表した値です。未指定なら <see langword="null"/> です。</param>
 /// <param name="Distance">JPEG XLの画質を指定する距離です。</param>
-internal readonly record struct SheetConfig(int? Columns, int? Rows, int Margin, int Gap, int? Width, double Distance)
+/// <param name="Jobs">同時に処理する動画数の上限です。</param>
+internal readonly record struct SheetConfig(int? Columns, int? Rows, int Margin, int Gap, int? Width, double Distance, int? Jobs = null)
 {
     /// <summary>ユーザーのホームフォルダーにある設定ファイルを読み取ります。</summary>
     /// <returns>設定ファイルを反映した設定です。省略された列数、行数、幅は <see langword="null"/> です。</returns>
@@ -17,10 +18,11 @@ internal readonly record struct SheetConfig(int? Columns, int? Rows, int Margin,
     /// <exception cref="ArgumentException">設定ファイルに未知の項目、値の欠落、または数値形式の誤りがあります。</exception>
     /// <exception cref="IOException">設定ファイルの読み取りに失敗しました。</exception>
     /// <exception cref="UnauthorizedAccessException">設定ファイルへのアクセスが拒否されました。</exception>
-    internal static SheetConfig Read()
+    internal static SheetConfig Read() => Read(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
+
+    internal static SheetConfig Read(string profile)
     {
         var options = new SheetConfig(Columns: null, Rows: null, Margin: 9, Gap: 8, Width: null, Distance: 1);
-        var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         if (profile.Length == 0)
         {
             return options;
@@ -93,6 +95,7 @@ internal readonly record struct SheetConfig(int? Columns, int? Rows, int Margin,
                 "-m" or "--margin" => options with { Margin = ParseInteger(option, value), },
                 "-g" or "--gap" => options with { Gap = ParseInteger(option, value), },
                 "-w" or "--width" => options with { Width = ParseInteger(option, value), },
+                "-j" or "--jobs" => options with { Jobs = ParseInteger(option, value), },
                 "-d" or "--distance" => options with { Distance = ParseDistance(option, value), },
                 _ => throw new FormatException($"設定ファイルで使えない項目です。 {option}"),
             };

@@ -36,11 +36,7 @@ internal static class ProcessRunner
     /// <exception cref="IOException">ツールがエラーで終了したか、ツールとの入出力に失敗しました。</exception>
     /// <exception cref="System.ComponentModel.Win32Exception">ツールの起動または停止に失敗しました。</exception>
     /// <exception cref="OperationCanceledException">外部ツールの実行が中断されました。</exception>
-    internal static string Run(string executable, string directory, IReadOnlyList<string> arguments,
-        CancellationToken token) =>
-        RunAsync(executable, directory, arguments, token).GetAwaiter().GetResult();
-
-    private static async Task<string> RunAsync(
+    internal static async Task<string> RunAsync(
         string executable, string directory, IReadOnlyList<string> arguments, CancellationToken token)
     {
         var start = new ProcessStartInfo(executable)

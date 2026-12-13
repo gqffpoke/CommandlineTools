@@ -23,9 +23,9 @@ internal static class VideoProbe
     /// <exception cref="InvalidDataException">動画ストリームや有効な長さ、寸法、画素比を取得できません。</exception>
     /// <exception cref="IOException">ffprobeの実行や入出力に失敗しました。</exception>
     /// <exception cref="OperationCanceledException">ffprobeの実行が中断されました。</exception>
-    internal static VideoInfo Read(string ffprobe, string source, CancellationToken token)
+    internal static async Task<VideoInfo> ReadAsync(string ffprobe, string source, CancellationToken token)
     {
-        var json = ProcessRunner.Run(ffprobe, Path.GetDirectoryName(source)!,
+        var json = await ProcessRunner.RunAsync(ffprobe, Path.GetDirectoryName(source)!,
         [
             "-v", "error", "-select_streams", "V", "-of", "json", "-show_entries",
             "format=start_time,duration:stream=index,width,height,sample_aspect_ratio,start_time,duration:stream_disposition=default:stream_side_data=rotation",

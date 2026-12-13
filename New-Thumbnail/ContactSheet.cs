@@ -55,6 +55,7 @@ internal static class ContactSheet
     /// <param name="video">元動画の表示区間、ストリームと表示比です。</param>
     /// <param name="options">事前に検証したレイアウトと画質のオプションです。</param>
     /// <param name="overwrite">既存の出力を置き換える場合は <see langword="true" /> です。</param>
+    /// <param name="warn">作業フォルダーの削除失敗を報告します。</param>
     /// <param name="token">処理を中断するトークンです。</param>
     /// <returns>出力を確定した場合は <see langword="true" />、既存出力を残した場合は <see langword="false" /> です。</returns>
     /// <remarks>一時出力は確定先と同じボリュームに置き、失敗や中断時も作業フォルダーを片付けます。</remarks>
@@ -63,8 +64,8 @@ internal static class ContactSheet
     /// <exception cref="IOException">出力を生成または確定できません。</exception>
     /// <exception cref="UnauthorizedAccessException">作業フォルダーの作成または出力の確定が許可されていません。</exception>
     /// <exception cref="OperationCanceledException">処理が中断されました。</exception>
-    internal static bool Generate(
-        string ffmpeg, VideoJob job, VideoInfo video, SheetOptions options, bool overwrite, CancellationToken token)
+    internal static async Task<bool> GenerateAsync(
+        string ffmpeg, VideoJob job, VideoInfo video, SheetOptions options, bool overwrite, Action<string> warn, CancellationToken token)
     {
         var filters = BuildFilters(video, options);
         var destinationDirectory = Path.GetDirectoryName(job.Destination)!;
@@ -78,7 +79,7 @@ internal static class ContactSheet
         try
         {
             File.WriteAllText(filterPath, filters);
-            ProcessRunner.Run(ffmpeg, Path.GetDirectoryName(job.Source)!, arguments, token);
+            await ProcessRunner.RunAsync(ffmpeg, Path.GetDirectoryName(job.Source)!, arguments, token);
             var image = new FileInfo(staged);
             if (!image.Exists || image.Length == 0)
             {
@@ -111,13 +112,28 @@ internal static class ContactSheet
         }
         finally
         {
-            try
+            // 中断時もハンドルの解放を待って後始末を試みる。
+            for (var attempt = 0; ; attempt++)
             {
-                Directory.Delete(workspace, true);
-            }
-            catch (Exception error) when (IsOperationalError(error))
-            {
-                Log($"警告 作業フォルダーを削除できませんでした。 {workspace} | {error.Message}");
+                try
+                {
+                    Directory.Delete(workspace, true);
+                    break;
+                }
+                catch (DirectoryNotFoundException)
+                {
+                    break;
+                }
+                catch (Exception error) when (IsOperationalError(error))
+                {
+                    if (attempt == 2)
+                    {
+                        warn($"警告 作業フォルダーを削除できませんでした。 {workspace} | {error.Message}");
+                        break;
+                    }
+
+                    await Task.Delay(attempt == 0 ? 100 : 300);
+                }
             }
         }
     }
